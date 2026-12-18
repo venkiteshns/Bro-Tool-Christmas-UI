@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Brocamp Student Portal — Paper Christmas Edition Login"
+    />
+    <title>Brocamp Student Portal — Paper Christmas</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="portal">
+      <!-- Pure CSS Snowfall (pauses while any input is in focus) -->
+      <div class="snow-layer" aria-hidden="true">
+        <span class="snowflake snowflake--1"></span>
+        <span class="snowflake snowflake--2"></span>
+        <span class="snowflake snowflake--3"></span>
+        <span class="snowflake snowflake--4"></span>
+        <span class="snowflake snowflake--5"></span>
+        <span class="snowflake snowflake--6"></span>
+        <span class="snowflake snowflake--7"></span>
+        <span class="snowflake snowflake--8"></span>
+        <span class="snowflake snowflake--9"></span>
+        <span class="snowflake snowflake--10"></span>
+        <span class="snowflake snowflake--11"></span>
+        <span class="snowflake snowflake--12"></span>
+        <span class="snowflake snowflake--13"></span>
+        <span class="snowflake snowflake--14"></span>
+        <span class="snowflake snowflake--15"></span>
+        <span class="snowflake snowflake--16"></span>
+        <span class="snowflake snowflake--17"></span>
+        <span class="snowflake snowflake--18"></span>
+        <span class="snowflake snowflake--19"></span>
+        <span class="snowflake snowflake--20"></span>
+      </div>
+
+      <!-- Flying Sleigh & Reindeer Running Across the Portal Sky -->
+      <div class="sleigh-track" aria-hidden="true">
+        <div class="sleigh-runner">
+          <svg
+            class="sleigh-svg"
+            viewBox="0 0 260 76"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="sleighGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FCE59B" />
+                <stop offset="50%" stop-color="#E0A526" />
+                <stop offset="100%" stop-color="#B97D10" />
+              </linearGradient>
+              <linearGradient id="sleighTrail" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#E0A526" stop-opacity="0" />
+                <stop offset="65%" stop-color="#E0A526" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#FFF4CC" stop-opacity="0.65" />
+              </linearGradient>
+            </defs>
+
+            <!-- Stardust Motion Ribbon -->
+            <path
+              d="M 4 56 Q 36 48 64 54 Q 90 60 112 50"
+              stroke="url(#sleighTrail)"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <circle cx="24" cy="48" r="1.4" fill="#E0A526" opacity="0.65" />
+            <circle cx="46" cy="58" r="1.8" fill="#FFFFFF" opacity="0.8" />
+            <circle cx="68" cy="46" r="1.3" fill="#E0A526" opacity="0.75" />
+
+            <!-- Reins -->
+            <path
+              d="M 124 38 Q 162 42 198 34"
+              stroke="#E0A526"
+              stroke-width="1.1"
+              stroke-opacity="0.75"
+            />
+            <path
+              d="M 124 41 Q 180 46 226 36"
+              stroke="#E0A526"
+              stroke-width="1"
+              stroke-opacity="0.6"
+            />
+
+            <!-- Lead Golden Reindeer (Front) -->
+            <g transform="translate(206, 12)">
+              <path
+                d="M 4 28 C 12 22 22 21 30 17 L 36 9 L 41 11 L 37 18 C 36 24 31 28 24 30 L 14 33 L 4 38 L 2 36 L 10 31 Z"
+                fill="url(#sleighGold)"
+              />
+              <path d="M 28 26 L 42 23 L 45 26 L 31 30 Z" fill="url(#sleighGold)" />
+              <path d="M 10 31 L 1 39 L 4 41 L 14 33 Z" fill="#B97D10" />
+              <path d="M 35 10 L 31 3 M 35 10 L 38 2 M 33 6 L 29 5" stroke="#E0A526" stroke-width="1.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Second Golden Reindeer -->
+            <g transform="translate(172, 16) scale(0.92)">
+              <path
+                d="M 4 28 C 12 22 22 21 30 17 L 36 9 L 41 11 L 37 18 C 36 24 31 28 24 30 L 14 33 L 4 38 L 2 36 L 10 31 Z"
+                fill="url(#sleighGold)"
+                opacity="0.92"
+              />
+              <path d="M 28 26 L 42 23 L 45 26 L 31 30 Z" fill="url(#sleighGold)" />
+              <path d="M 35 10 L 31 3 M 35 10 L 38 2" stroke="#E0A526" stroke-width="1.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Berry & Gold Royal Sleigh -->
+            <g transform="translate(76, 16)">
+              <!-- Gift Sack & Presents -->
+              <circle cx="22" cy="24" r="9" fill="#0B1D3A" />
+              <rect x="14" y="16" width="8" height="8" rx="1.5" fill="#E0A526" />
+              <!-- Santa Silhouette inside Sleigh -->
+              <circle cx="38" cy="18" r="6" fill="#FFFFFF" />
+              <path d="M 32 16 C 33 9 43 9 44 16 Z" fill="#9B1B4B" />
+              <circle cx="44" cy="12" r="2" fill="#FFFFFF" />
+              <path d="M 30 22 C 32 18 44 18 46 25 L 48 34 L 28 34 Z" fill="#9B1B4B" />
+              <!-- Sleigh Body (Berry Paper-Craft) -->
+              <path
+                d="M 10 26 C 12 38 22 42 48 42 C 58 42 66 36 68 28 L 54 28 C 52 33 44 33 36 30 C 28 27 18 24 10 26 Z"
+                fill="#9B1B4B"
+                stroke="#E0A526"
+                stroke-width="1.4"
+              />
+              <!-- Gold Sleigh Runners -->
+              <path
+                d="M 6 47 L 64 47 C 71 47 75 43 74 38 C 73 35 69 35 69 38"
+                stroke="url(#sleighGold)"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+              <line x1="22" y1="41" x2="20" y2="47" stroke="#E0A526" stroke-width="2" />
+              <line x1="50" y1="41" x2="52" y2="47" stroke="#E0A526" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Shared Paper-Craft Gift Box Templates -->
+        <svg class="sleigh-gift-defs" aria-hidden="true">
+          <defs>
+            <symbol id="gift-berry" viewBox="0 0 28 30">
+              <circle cx="9" cy="3" r="1.1" fill="#FCE59B" opacity="0.85" />
+              <circle cx="19" cy="5" r="0.9" fill="#FFFFFF" opacity="0.85" />
+              <path d="M 14 9 C 10 5 7 7 9.5 10.5 Z" fill="#E0A526" />
+              <path d="M 14 9 C 18 5 21 7 18.5 10.5 Z" fill="#FCE59B" />
+              <rect x="4" y="10" width="20" height="4.5" rx="1.4" fill="#9B1B4B" />
+              <rect x="5.5" y="14.5" width="17" height="13" rx="1.8" fill="#BA285F" />
+              <rect x="12.2" y="10" width="3.6" height="17.5" fill="#E0A526" />
+              <rect x="5.5" y="19.5" width="17" height="3" fill="#E0A526" opacity="0.92" />
+            </symbol>
+            <symbol id="gift-gold" viewBox="0 0 28 30">
+              <circle cx="19" cy="3" r="1.1" fill="#FCE59B" opacity="0.85" />
+              <circle cx="8" cy="5" r="0.9" fill="#FFFFFF" opacity="0.85" />
+              <path d="M 14 9 C 10 5 7 7 9.5 10.5 Z" fill="#9B1B4B" />
+              <path d="M 14 9 C 18 5 21 7 18.5 10.5 Z" fill="#BA285F" />
+              <rect x="4" y="10" width="20" height="4.5" rx="1.4" fill="#D4951A" />
+              <rect x="5.5" y="14.5" width="17" height="13" rx="1.8" fill="#E0A526" />
+              <rect x="12.2" y="10" width="3.6" height="17.5" fill="#9B1B4B" />
+              <rect x="5.5" y="19.5" width="17" height="3" fill="#9B1B4B" opacity="0.92" />
+            </symbol>
+            <symbol id="gift-midnight" viewBox="0 0 28 30">
+              <circle cx="10" cy="3" r="1.1" fill="#FCE59B" opacity="0.85" />
+              <circle cx="20" cy="4.5" r="0.9" fill="#FFFFFF" opacity="0.85" />
+              <path d="M 14 9 C 10 5 7 7 9.5 10.5 Z" fill="#E0A526" />
+              <path d="M 14 9 C 18 5 21 7 18.5 10.5 Z" fill="#FCE59B" />
+              <rect x="4" y="10" width="20" height="4.5" rx="1.4" fill="#0B1D3A" />
+              <rect x="5.5" y="14.5" width="17" height="13" rx="1.8" fill="#18325C" />
+              <rect x="12.2" y="10" width="3.6" height="17.5" fill="#E0A526" />
+              <rect x="5.5" y="19.5" width="17" height="3" fill="#E0A526" opacity="0.92" />
+            </symbol>
+            <symbol id="gift-frost" viewBox="0 0 28 30">
+              <circle cx="18" cy="3" r="1.1" fill="#FCE59B" opacity="0.85" />
+              <circle cx="9" cy="4.5" r="0.9" fill="#FFFFFF" opacity="0.85" />
+              <path d="M 14 9 C 10 5 7 7 9.5 10.5 Z" fill="#9B1B4B" />
+              <path d="M 14 9 C 18 5 21 7 18.5 10.5 Z" fill="#BA285F" />
+              <rect x="4" y="10" width="20" height="4.5" rx="1.4" fill="#DCEAF9" stroke="#B7CFE8" stroke-width="0.9" />
+              <rect x="5.5" y="14.5" width="17" height="13" rx="1.8" fill="#FFFFFF" stroke="#C9DCF0" stroke-width="0.9" />
+              <rect x="12.2" y="10" width="3.6" height="17.5" fill="#9B1B4B" />
+              <rect x="5.5" y="19.5" width="17" height="3" fill="#9B1B4B" opacity="0.92" />
+            </symbol>
+          </defs>
+        </svg>
+
+        <!-- 9 Gift Boxes Dropped by Santa While Sleigh Flies Across Sky -->
+        <div class="sleigh-gift sleigh-gift--1"><svg viewBox="0 0 28 30"><use href="#gift-berry" /></svg></div>
+        <div class="sleigh-gift sleigh-gift--2"><svg viewBox="0 0 28 30"><use href="#gift-gold" /></svg></div>
+        <div class="sleigh-gift sleigh-gift--3"><svg viewBox="0 0 28 30"><use href="#gift-midnight" /></svg></div>
+        <div class="sleigh-gift sleigh-gift--4"><svg viewBox="0 0 28 30"><use href="#gift-frost" /></svg></div>
+        <div class="sleigh-gift sleigh-gift--5"><svg viewBox="0 0 28 30"><use href="#gift-berry" /></svg></div>
+        <div class="sleigh-gift sleigh-gift--6"><svg viewBox="0 0 28 30"><use href="#gift-gold" /></svg></div>
+        <div class="sleigh-gift sleigh-gift--7"><svg viewBox="0 0 28 30"><use href="#gift-frost" /></svg></div>
+        <div class="sleigh-gift sleigh-gift--8"><svg viewBox="0 0 28 30"><use href="#gift-midnight" /></svg></div>
+        <div class="sleigh-gift sleigh-gift--9"><svg viewBox="0 0 28 30"><use href="#gift-berry" /></svg></div>
+      </div>
+
+      <!-- Two Independently Controlled Festive Bulb Strings Across Top -->
+      <div class="garland-wrap" aria-hidden="true">
+        <svg
+          class="garland-svg"
+          viewBox="220 0 1000 66"
+          preserveAspectRatio="xMidYMin meet"
+        >
+          <defs>
+            <radialGradient id="bulbGlowGold" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.98" />
+              <stop offset="48%" stop-color="#E0A526" stop-opacity="0.62" />
+              <stop offset="100%" stop-color="#E0A526" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="bulbGlowBerry" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFE6EE" stop-opacity="0.98" />
+              <stop offset="48%" stop-color="#9B1B4B" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#9B1B4B" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- String 1: Left Garland (Lights up when Phone Number is valid) -->
+          <g class="bulb-string bulb-string--1">
+            <path
+              class="garland-wire"
+              d="M 220 0 Q 380 44 530 22 Q 630 8 716 30"
+              fill="none"
+              stroke="#0B1D3A"
+              stroke-opacity="0.38"
+              stroke-width="2"
+            />
+            <g class="bulb bulb--a" transform="translate(390, 21)">
+              <circle class="bulb-halo" cx="0" cy="14" r="22" fill="url(#bulbGlowGold)" />
+              <rect class="bulb-cap" x="-3" y="-2" width="6" height="5" rx="1" />
+              <path class="bulb-glass" d="M -5.5 3 C -6.5 11 -4.5 19 0 19 C 4.5 19 6.5 11 5.5 3 Z" />
+              <circle class="bulb-filament" cx="0" cy="11" r="1.8" />
+            </g>
+            <g class="bulb bulb--b" transform="translate(445, 26)">
+              <circle class="bulb-halo" cx="0" cy="14" r="22" fill="url(#bulbGlowGold)" />
+              <rect class="bulb-cap" x="-3" y="-2" width="6" height="5" rx="1" />
+              <path class="bulb-glass" d="M -5.5 3 C -6.5 11 -4.5 19 0 19 C 4.5 19 6.5 11 5.5 3 Z" />
+              <circle class="bulb-filament" cx="0" cy="11" r="1.8" />
+            </g>
+            <g class="bulb bulb--c" transform="translate(500, 24)">
+              <circle class="bulb-halo" cx="0" cy="14" r="22" fill="url(#bulbGlowGold)" />
+              <rect class="bulb-cap" x="-3" y="-2" width="6" height="5" rx="1" />
+              <path class="bulb-glass" d="M -5.5 3 C -6.5 11 -4.5 19 0 19 C 4.5 19 6.5 11 5.5 3 Z" />
+              <circle class="bulb-filament" cx="0" cy="11" r="1.8" />
+            </g>
+            <g class="bulb bulb--a" transform="translate(555, 19)">
+              <circle class="bulb-halo" cx="0" cy="14" r="22" fill="url(#bulbGlowGold)" />
+              <rect class="bulb-cap" x="-3" y="-2" width="6" height="5" rx="1" />
+              <path class="bulb-glass" d="M -5.5 3 C -6.5 11 -4.5 19 0 19 C 4.5 19 6.5 11 5.5 3 Z" />
+              <circle class="bulb-filament" cx="0" cy="11" r="1.8" />
+            </g>
+            <g class="bulb bulb--b" transform="translate(610, 18)">
+              <circle class="bulb-halo" cx="0" cy="14" r="22" fill="url(#bulbGlowGold)" />
+              <rect class="bulb-cap" x="-3" y="-2" width="6" height="5" rx="1" />
+              <path class="bulb-glass" d="M -5.5 3 C -6.5 11 -4.5 19 0 19 C 4.5 19 6.5 11 5.5 3 Z" />
+              <circle class="bulb-filament" cx="0" cy="11" r="1.8" />
+            </g>
+            <g class="bulb bulb--c" transform="translate(665, 22)">
+              <circle class="bulb-halo" cx="0" cy="14" r="22" fill="url(#bulbGlowGold)" />
+              <rect class="bulb-cap" x="-3" y="-2" width="6" height="5" rx="1" />
+              <path class="bulb-glass" d="M -5.5 3 C -6.5 11 -4.5 19 0 19 C 4.5 19 6.5 11 5.5 3 Z" />
+              <circle class="bulb-filament" cx="0" cy="11" r="1.8" />
+            </g>
+          </g>
+
+          <!-- Center Midnight & Gold Clasp -->
+          <circle cx="720" cy="30" r="4.5" fill="#0B1D3A" stroke="#E0A526" stroke-width="1.5" />
+
+          <!-- String 2: Right Garland (Lights up when Password is valid) -->
+          <g class="bulb-string bulb-string--2">
+            <path
+              class="garland-wire"
+              d="M 724 30 Q 810 8 910 22 Q 1060 44 1220 0"
+              fill="none"
+              stroke="#0B1D3A"
+              stroke-opacity="0.38"
+              stroke-width="2"
+            />
+            <g class="bulb bulb--b bulb--berry" transform="translate(775, 22)">
+              <circle class="bulb-halo" cx="0" cy="14" r="22" fill="url(#bulbGlowBerry)" />
+              <rect class="bulb-cap" x="-3" y="-2" width="6" height="5" rx="1" />
+              <path class="bulb-glass" d="M -5.5 3 C -6.5 11 -4.5 19 0 19 C 4.5 19 6.5 11 5.5 3 Z" />
+              <circle class="bulb-filament" cx="0" cy="11" r="1.8" />
+            </g>
+            <g class="bulb bulb--c" transform="translate(830, 18)">
+              <circle class="bulb-halo" cx="0" cy="14" r="22" fill="url(#bulbGlowGold)" />
+              <rect class="bulb-cap" x="-3" y="-2" width="6" height="5" rx="1" />
+              <path class="bulb-glass" d="M -5.5 3 C -6.5 11 -4.5 19 0 19 C 4.5 19 6.5 11 5.5 3 Z" />
+              <circle class="bulb-filament" cx="0" cy="11" r="1.8" />
+            </g>
+            <g class="bulb bulb--a bulb--berry" transform="translate(885, 19)">
+              <circle class="bulb-halo" cx="0" cy="14" r="22" fill="url(#bulbGlowBerry)" />
+              <rect class="bulb-cap" x="-3" y="-2" width="6" height="5" rx="1" />
+              <path class="bulb-glass" d="M -5.5 3 C -6.5 11 -4.5 19 0 19 C 4.5 19 6.5 11 5.5 3 Z" />
+              <circle class="bulb-filament" cx="0" cy="11" r="1.8" />
+            </g>
+            <g class="bulb bulb--b" transform="translate(940, 24)">
+              <circle class="bulb-halo" cx="0" cy="14" r="22" fill="url(#bulbGlowGold)" />
+              <rect class="bulb-cap" x="-3" y="-2" width="6" height="5" rx="1" />
+              <path class="bulb-glass" d="M -5.5 3 C -6.5 11 -4.5 19 0 19 C 4.5 19 6.5 11 5.5 3 Z" />
+              <circle class="bulb-filament" cx="0" cy="11" r="1.8" />
+            </g>
+            <g class="bulb bulb--c bulb--berry" transform="translate(995, 26)">
+              <circle class="bulb-halo" cx="0" cy="14" r="22" fill="url(#bulbGlowBerry)" />
+              <rect class="bulb-cap" x="-3" y="-2" width="6" height="5" rx="1" />
+              <path class="bulb-glass" d="M -5.5 3 C -6.5 11 -4.5 19 0 19 C 4.5 19 6.5 11 5.5 3 Z" />
+              <circle class="bulb-filament" cx="0" cy="11" r="1.8" />
+            </g>
+            <g class="bulb bulb--a" transform="translate(1050, 21)">
+              <circle class="bulb-halo" cx="0" cy="14" r="22" fill="url(#bulbGlowGold)" />
+              <rect class="bulb-cap" x="-3" y="-2" width="6" height="5" rx="1" />
+              <path class="bulb-glass" d="M -5.5 3 C -6.5 11 -4.5 19 0 19 C 4.5 19 6.5 11 5.5 3 Z" />
+              <circle class="bulb-filament" cx="0" cy="11" r="1.8" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Left Festive Panel (Desktop) / Top Festive Header (Mobile 375px) -->
+      <aside class="festive-panel" aria-label="Paper Christmas Festive Scene">
+        <header class="festive-header">
+          <div class="wordmark" aria-label="Brototype">
+            <span class="wordmark__bro">
+              <svg
+                class="wordmark__hat"
+                viewBox="0 0 40 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="logoHatGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+                    <stop offset="0%" stop-color="#BA285F" />
+                    <stop offset="65%" stop-color="#9B1B4B" />
+                    <stop offset="100%" stop-color="#6F1034" />
+                  </linearGradient>
+                  <linearGradient id="logoHatFold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7B133B" />
+                    <stop offset="100%" stop-color="#580C29" />
+                  </linearGradient>
+                </defs>
+                <!-- Slouching Berry Paper Santa Hat -->
+                <path
+                  d="M 7 22 C 8 9 18 2 29 7 C 33 9 35 12 34 15 L 29 14 C 25 11 21 13 22 22 Z"
+                  fill="url(#logoHatGrad)"
+                />
+                <!-- Subtle Folded-Paper Crease -->
+                <path
+                  d="M 18 6 C 23 7 26 11 22 22 L 17 22 C 18 14 19 9 18 6 Z"
+                  fill="url(#logoHatFold)"
+                  opacity="0.28"
+                />
+                <!-- Fluffy Pom-Pom -->
+                <circle cx="33.5" cy="15" r="4.2" fill="#FFFFFF" />
+                <path
+                  d="M 36.8 12.4 A 4.2 4.2 0 0 1 30.8 18.2 A 4.2 4.2 0 0 0 36.8 12.4 Z"
+                  fill="#DCEAF9"
+                />
+                <!-- White Paper Fur Brim -->
+                <rect x="5" y="19.5" width="24" height="7" rx="3.5" fill="#FFFFFF" />
+                <rect x="6" y="24.5" width="22" height="2" rx="1" fill="#C9DCF0" opacity="0.65" />
+              </svg>
+              <svg
+                class="wordmark__snow"
+                viewBox="0 0 36 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="logoSnowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="100%" stop-color="#E4F0FC" />
+                  </linearGradient>
+                </defs>
+                <!-- Soft Paper Snow Drift on Top-Right Corner -->
+                <path
+                  d="M 2 6.5 C 5 2 11 2.2 15 4.2 C 19 1.2 26 1.2 30.5 4.2 C 33.2 6 34 8.8 33.2 12.8 C 33 14.2 31 14.2 30.6 12.6 C 30.1 10.6 28.5 10.2 27.6 11.6 C 26.6 13.1 24.6 12.6 24.6 11 C 24.6 9 22 8.2 18 8.7 C 14 9.2 11 7.8 7 8.2 C 4 8.5 1.5 8 2 6.5 Z"
+                  fill="url(#logoSnowGrad)"
+                />
+                <path
+                  d="M 3 7.3 C 6.5 7.8 11.5 7.2 16 7.8 C 20.5 8.4 24 7.8 27 9.6"
+                  stroke="#C9DCF0"
+                  stroke-width="1"
+                  stroke-linecap="round"
+                  opacity="0.7"
+                />
+              </svg>
+              BRO
+            </span><span class="wordmark__totype">
+              TOTYPE
+              <svg
+                class="wordmark__stars"
+                viewBox="0 0 28 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="logoGoldLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FCE498" />
+                    <stop offset="100%" stop-color="#E0A526" />
+                  </linearGradient>
+                  <linearGradient id="logoGoldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#CC8E16" />
+                    <stop offset="100%" stop-color="#9E6A0A" />
+                  </linearGradient>
+                </defs>
+                <!-- Tiny Paper Starlight Sparkle -->
+                <path
+                  class="wordmark__sparkle"
+                  d="M 4.5 1 L 5.4 3.6 L 8 4.5 L 5.4 5.4 L 4.5 8 L 3.6 5.4 L 1 4.5 L 3.6 3.6 Z"
+                  fill="#FFFFFF"
+                />
+                <!-- Origami Gold Christmas Star -->
+                <g class="wordmark__star" transform="translate(16.5, 12.5) rotate(10)">
+                  <polygon
+                    points="0,-9 2.5,-2.6 9,-2.6 3.9,1.5 5.8,8 0,4 -5.8,8 -3.9,1.5 -9,-2.6 -2.5,-2.6"
+                    fill="url(#logoGoldLight)"
+                  />
+                  <polygon points="0,-9 0,0 2.5,-2.6" fill="url(#logoGoldDark)" opacity="0.35" />
+                  <polygon points="9,-2.6 0,0 3.9,1.5" fill="url(#logoGoldDark)" opacity="0.45" />
+                  <polygon points="5.8,8 0,0 0,4" fill="url(#logoGoldDark)" opacity="0.45" />
+                </g>
+                <!-- Subtle Gold Twinkle Dot -->
+                <circle class="wordmark__sparkle-dot" cx="25" cy="19.5" r="1.4" fill="#E0A526" />
+              </svg>
+            </span>
+          </div>
+        </header>
+
+        <!-- Handcrafted Folded-Paper Christmas Diorama (Inline SVG) -->
+        <div class="diorama-wrap" aria-hidden="true">
+          <svg
+            class="paper-svg"
+            viewBox="0 130 820 540"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <!-- Soft Paper Shadows -->
+              <filter id="paperShadow" x="-15%" y="-15%" width="130%" height="135%">
+                <feDropShadow dx="6" dy="10" stdDeviation="8" flood-color="#0B1D3A" flood-opacity="0.12" />
+              </filter>
+              <filter id="starGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#E0A526" flood-opacity="0.65" />
+              </filter>
+
+              <!-- Folded White Paper Gradients -->
+              <linearGradient id="paperWhiteLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#F2F7FD" />
+              </linearGradient>
+              <linearGradient id="paperWhiteRight" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D4E4F5" />
+                <stop offset="100%" stop-color="#B9CEE6" />
+              </linearGradient>
+
+              <!-- Folded Berry Paper Gradients -->
+              <linearGradient id="paperBerryLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#BA285F" />
+                <stop offset="100%" stop-color="#9B1B4B" />
+              </linearGradient>
+              <linearGradient id="paperBerryRight" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7B133B" />
+                <stop offset="100%" stop-color="#580C29" />
+              </linearGradient>
+
+              <!-- Folded Gold Star Gradients -->
+              <linearGradient id="paperGoldLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FCE498" />
+                <stop offset="100%" stop-color="#E0A526" />
+              </linearGradient>
+              <linearGradient id="paperGoldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#CC8E16" />
+                <stop offset="100%" stop-color="#9E6A0A" />
+              </linearGradient>
+
+              <!-- Snow Hill Paper Gradients (Full Edge-to-Edge Paper Curves) -->
+              <linearGradient id="hillBack" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#D6E6F7" />
+                <stop offset="55%" stop-color="#DCEAF9" />
+                <stop offset="100%" stop-color="#E4EFFB" />
+              </linearGradient>
+              <linearGradient id="hillMid" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#F2F8FF" />
+                <stop offset="60%" stop-color="#EEF6FF" />
+                <stop offset="100%" stop-color="#EAF4FF" />
+              </linearGradient>
+              <linearGradient id="hillFront" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="65%" stop-color="#F5FAFF" />
+                <stop offset="100%" stop-color="#EAF4FF" />
+              </linearGradient>
+
+              <!-- Tree Halo & Cabin Window Glow -->
+              <radialGradient id="treeHaloGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFF2C2" stop-opacity="0.85" />
+                <stop offset="50%" stop-color="#E0A526" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#E0A526" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="cabinAuraGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#E0A526" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#E0A526" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Subtle Atmospheric Paper Sparkles -->
+            <g fill="#FFFFFF" opacity="0.82">
+              <circle cx="96" cy="176" r="2.2" />
+              <circle cx="152" cy="130" r="1.8" />
+              <circle cx="404" cy="138" r="2.5" />
+              <circle cx="520" cy="108" r="2" />
+              <circle cx="670" cy="168" r="2.2" />
+              <circle cx="748" cy="240" r="1.8" />
+              <path d="M 118 228 L 121 236 L 129 239 L 121 242 L 118 250 L 115 242 L 107 239 L 115 236 Z" fill="#FFFFFF" opacity="0.9" />
+              <path d="M 620 202 L 622.5 208.5 L 629 211 L 622.5 213.5 L 620 220 L 617.5 213.5 L 611 211 L 617.5 208.5 Z" fill="#FFFFFF" opacity="0.9" />
+            </g>
+
+            <!-- Folded-Paper Golden Stars (Illuminate with Phone Valid) -->
+            <g class="paper-stars">
+              <!-- Large Upper-Center Gold Origami Star -->
+              <g class="paper-star paper-star--1" transform="translate(458, 178)">
+                <circle class="star-aura" cx="0" cy="0" r="40" fill="url(#treeHaloGrad)" />
+                <polygon points="0,-24 7,-7 25,-7 11,4 16,22 0,11 -16,22 -11,4 -25,-7 -7,-7" fill="url(#paperGoldLight)" />
+                <!-- Folded Shadow Facets -->
+                <polygon points="0,-24 0,0 7,-7" fill="url(#paperGoldDark)" opacity="0.35" />
+                <polygon points="25,-7 0,0 11,4" fill="url(#paperGoldDark)" opacity="0.45" />
+                <polygon points="16,22 0,0 0,11" fill="url(#paperGoldDark)" opacity="0.45" />
+                <polygon points="-16,22 0,0 -11,4" fill="url(#paperGoldDark)" opacity="0.3" />
+                <polygon points="-25,-7 0,0 -7,-7" fill="url(#paperGoldDark)" opacity="0.2" />
+              </g>
+
+              <!-- Secondary Gold Origami Star -->
+              <g class="paper-star paper-star--2" transform="translate(658, 286) scale(0.76)">
+                <circle class="star-aura" cx="0" cy="0" r="36" fill="url(#treeHaloGrad)" />
+                <polygon points="0,-24 7,-7 25,-7 11,4 16,22 0,11 -16,22 -11,4 -25,-7 -7,-7" fill="url(#paperGoldLight)" />
+                <polygon points="25,-7 0,0 11,4" fill="url(#paperGoldDark)" opacity="0.45" />
+                <polygon points="16,22 0,0 0,11" fill="url(#paperGoldDark)" opacity="0.45" />
+                <polygon points="-16,22 0,0 -11,4" fill="url(#paperGoldDark)" opacity="0.3" />
+              </g>
+            </g>
+
+            <!-- Background Snow Hill -->
+            <path
+              d="M 0 540 Q 220 468 470 520 T 820 492 V 680 H 0 Z"
+              fill="url(#hillBack)"
+            />
+
+            <!-- Back Folded-Paper Berry Tree (Right-Center behind Cabin/Hero) -->
+            <g class="berry-tree berry-tree--back" filter="url(#paperShadow)">
+              <rect x="424" y="514" width="12" height="30" fill="#0B1D3A" opacity="0.65" />
+              <polygon points="430,360 390,468 430,468" fill="url(#paperBerryLeft)" />
+              <polygon points="430,360 470,468 430,468" fill="url(#paperBerryRight)" />
+              <polygon points="430,406 382,516 430,516" fill="url(#paperBerryLeft)" />
+              <polygon points="430,406 478,516 430,516" fill="url(#paperBerryRight)" />
+            </g>
+
+            <!-- Left Folded-Paper Berry Tree -->
+            <g class="berry-tree berry-tree--left" filter="url(#paperShadow)">
+              <rect x="134" y="538" width="14" height="36" fill="#0B1D3A" opacity="0.72" />
+              <!-- Tier 1 -->
+              <polygon points="141,372 104,442 141,442" fill="url(#paperBerryLeft)" />
+              <polygon points="141,372 178,442 141,442" fill="url(#paperBerryRight)" />
+              <!-- Tier 2 -->
+              <polygon points="141,412 96,492 141,492" fill="url(#paperBerryLeft)" />
+              <polygon points="141,412 186,492 141,492" fill="url(#paperBerryRight)" />
+              <!-- Tier 3 -->
+              <polygon points="141,458 86,542 141,542" fill="url(#paperBerryLeft)" />
+              <polygon points="141,458 196,542 141,542" fill="url(#paperBerryRight)" />
+            </g>
+
+            <!-- Warm Hero Halo (Illuminates when BOTH Phone & Password are Valid) -->
+            <circle class="hero-halo" cx="272" cy="368" r="190" fill="url(#treeHaloGrad)" />
+
+            <!-- Centerpiece Large White Folded-Paper Christmas Tree -->
+            <g class="hero-paper-tree" filter="url(#paperShadow)">
+              <!-- Trunk -->
+              <polygon points="256,518 272,518 272,572 254,572" fill="#2A3A57" />
+              <polygon points="272,518 288,518 290,572 272,572" fill="#0B1D3A" />
+
+              <!-- Bottom Tier -->
+              <polygon points="272,332 146,530 272,530" fill="url(#paperWhiteLeft)" />
+              <polygon points="272,332 398,530 272,530" fill="url(#paperWhiteRight)" />
+              <!-- Shadow under Middle Tier -->
+              <polygon points="272,418 192,438 272,442 352,438" fill="#0B1D3A" opacity="0.09" />
+
+              <!-- Middle Tier -->
+              <polygon points="272,248 168,426 272,426" fill="url(#paperWhiteLeft)" />
+              <polygon points="272,248 376,426 272,426" fill="url(#paperWhiteRight)" />
+              <!-- Shadow under Top Tier -->
+              <polygon points="272,324 208,342 272,346 336,342" fill="#0B1D3A" opacity="0.09" />
+
+              <!-- Top Peak Tier -->
+              <polygon points="272,162 198,332 272,332" fill="url(#paperWhiteLeft)" />
+              <polygon points="272,162 346,332 272,332" fill="url(#paperWhiteRight)" />
+            </g>
+
+            <!-- Midground Snow Hill -->
+            <path
+              d="M 0 582 Q 190 526 420 572 T 820 546 V 680 H 0 Z"
+              fill="url(#hillMid)"
+            />
+
+            <!-- Cozy Midnight Folded-Paper Cabin (Windows Glow with Password Valid) -->
+            <g class="paper-cabin" filter="url(#paperShadow)">
+              <circle class="cabin-aura" cx="556" cy="496" r="96" fill="url(#cabinAuraGrad)" />
+
+              <!-- Chimney -->
+              <polygon points="604,404 622,404 622,452 604,452" fill="#172F57" />
+              <polygon points="622,404 632,408 632,454 622,452" fill="#0B1D3A" />
+              <!-- Snow Cap on Chimney -->
+              <polygon points="601,400 634,404 634,410 601,407" fill="#FFFFFF" />
+
+              <!-- Cabin Side Wall (Darker Midnight Fold) -->
+              <polygon points="574,474 648,458 648,544 574,562" fill="#0B1D3A" />
+              <!-- Cabin Front Gable Wall -->
+              <polygon points="484,462 529,416 574,474 574,562 484,552" fill="#162E54" />
+
+              <!-- Cabin Roof (Side Snow Slope) -->
+              <polygon points="529,408 614,398 662,456 574,474" fill="#DDEAF7" />
+              <!-- Cabin Roof Front Gable Trim (Crisp White Snow Edge) -->
+              <polygon points="472,464 529,404 584,476 574,480 529,418 480,470" fill="#FFFFFF" />
+
+              <!-- Front Door -->
+              <polygon points="518,504 540,506 540,558 518,556" fill="#5A1330" />
+              <circle cx="535" cy="532" r="1.8" fill="#E0A526" />
+
+              <!-- Left Front Square Window -->
+              <polygon class="cabin-window" points="494,496 510,498 510,518 494,516" />
+              <line x1="502" y1="497" x2="502" y2="517" stroke="#0B1D3A" stroke-width="1.4" />
+              <line x1="494" y1="507" x2="510" y2="508" stroke="#0B1D3A" stroke-width="1.4" />
+
+              <!-- Attic Gable Window -->
+              <polygon class="cabin-window" points="522,454 536,455 536,472 522,471" />
+
+              <!-- Large Side Double Window (2 Panes) -->
+              <polygon class="cabin-window" points="592,486 609,482 609,518 592,522" />
+              <polygon class="cabin-window" points="614,481 631,477 631,513 614,517" />
+              <line x1="592" y1="503" x2="609" y2="499" stroke="#0B1D3A" stroke-width="1.6" />
+              <line x1="614" y1="498" x2="631" y2="494" stroke="#0B1D3A" stroke-width="1.6" />
+            </g>
+
+            <!-- Far-Right Small Berry Paper Tree -->
+            <g class="berry-tree berry-tree--right" filter="url(#paperShadow)">
+              <rect x="708" y="544" width="10" height="22" fill="#0B1D3A" opacity="0.72" />
+              <polygon points="713,444 684,500 713,500" fill="url(#paperBerryLeft)" />
+              <polygon points="713,444 742,500 713,500" fill="url(#paperBerryRight)" />
+              <polygon points="713,476 676,546 713,546" fill="url(#paperBerryLeft)" />
+              <polygon points="713,476 750,546 713,546" fill="url(#paperBerryRight)" />
+            </g>
+
+            <!-- Foreground Cut-Paper Snow Drift -->
+            <path
+              d="M 0 604 Q 250 568 500 608 T 820 584 V 680 H 0 Z"
+              fill="url(#hillFront)"
+            />
+          </svg>
+        </div>
+      </aside>
+
+      <!-- Right Login Panel (Desktop) / Bottom Form Section (Mobile 375px) -->
+      <main class="login-panel">
+        <div class="login-card-wrap">
+          <!-- Peeking Hide-and-Seek Santa (Behind Card Top, Mittens Over Edge) -->
+          <div class="santa-peek" aria-hidden="true">
+            <svg
+              class="santa-svg"
+              viewBox="0 0 180 128"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient id="santaHatGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                  <stop offset="0%" stop-color="#BA285F" />
+                  <stop offset="65%" stop-color="#9B1B4B" />
+                  <stop offset="100%" stop-color="#6F1034" />
+                </linearGradient>
+                <linearGradient id="santaFaceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFE0CA" />
+                  <stop offset="100%" stop-color="#F7C3A3" />
+                </linearGradient>
+                <linearGradient id="santaBeardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF" />
+                  <stop offset="100%" stop-color="#DCEAF9" />
+                </linearGradient>
+                <clipPath id="santaGrinClip">
+                  <path d="M 80 95 Q 90 97 100 95 C 99 101.5 95.5 103.8 90 103.8 C 84.5 103.8 81 101.5 80 95 Z" />
+                </clipPath>
+              </defs>
+
+              <!-- Santa Head & Hat Group (Animated Hide-and-Seek Peek) -->
+              <g class="santa-head">
+                <!-- Slouching Berry Santa Hat + Pom-Pom -->
+                <path
+                  d="M 46 58 C 48 22 86 6 122 24 C 138 32 146 46 144 62 L 132 58 C 122 46 106 42 88 46 Z"
+                  fill="url(#santaHatGrad)"
+                />
+                <circle cx="143" cy="60" r="10" fill="#FFFFFF" />
+                <circle cx="143" cy="60" r="10" fill="#DCEAF9" opacity="0.35" />
+
+                <!-- Ears -->
+                <circle cx="48" cy="78" r="8" fill="#F2B491" />
+                <circle cx="132" cy="78" r="8" fill="#F2B491" />
+
+                <!-- Face -->
+                <ellipse cx="90" cy="76" rx="40" ry="34" fill="url(#santaFaceGrad)" />
+
+                <!-- Fluffy Hat Fur Brim -->
+                <rect x="44" y="46" width="92" height="19" rx="9.5" fill="#FFFFFF" />
+                <rect x="46" y="60" width="88" height="4" rx="2" fill="#C9DCF0" opacity="0.55" />
+
+                <!-- Rosy Cheeks -->
+                <ellipse class="santa-cheek" cx="63" cy="84" rx="8" ry="4.5" fill="#9B1B4B" opacity="0.24" />
+                <ellipse class="santa-cheek" cx="117" cy="84" rx="8" ry="4.5" fill="#9B1B4B" opacity="0.24" />
+
+                <!-- Expressive Eyes: Default Curious Blink -->
+                <g class="santa-eyes santa-eyes--normal">
+                  <g class="santa-eye">
+                    <circle cx="74" cy="76" r="4.5" fill="#0B1D3A" />
+                    <circle cx="72.5" cy="74.5" r="1.5" fill="#FFFFFF" />
+                  </g>
+                  <g class="santa-eye">
+                    <circle cx="106" cy="76" r="4.5" fill="#0B1D3A" />
+                    <circle cx="104.5" cy="74.5" r="1.5" fill="#FFFFFF" />
+                  </g>
+                </g>
+
+                <!-- Expressive Eyes: Shy/Happy Crescent (Password Focus or Valid Both) -->
+                <g class="santa-eyes santa-eyes--happy">
+                  <path d="M 68 77 Q 74 70 80 77" stroke="#0B1D3A" stroke-width="2.8" stroke-linecap="round" fill="none" />
+                  <path d="M 100 77 Q 106 70 112 77" stroke="#0B1D3A" stroke-width="2.8" stroke-linecap="round" fill="none" />
+                </g>
+
+                <!-- Expressive Eyes: Wide Surprised (Password Revealed) -->
+                <g class="santa-eyes santa-eyes--surprised">
+                  <circle cx="74" cy="76" r="6.2" fill="#FFFFFF" stroke="#0B1D3A" stroke-width="1.6" />
+                  <circle cx="74" cy="76" r="3.2" fill="#0B1D3A" />
+                  <circle cx="72.8" cy="74.6" r="1.1" fill="#FFFFFF" />
+                  <circle cx="106" cy="76" r="6.2" fill="#FFFFFF" stroke="#0B1D3A" stroke-width="1.6" />
+                  <circle cx="106" cy="76" r="3.2" fill="#0B1D3A" />
+                  <circle cx="104.8" cy="74.6" r="1.1" fill="#FFFFFF" />
+                </g>
+
+                <!-- Expressive Eyebrows (Default vs Confused on Error) -->
+                <g class="santa-brows santa-brows--normal">
+                  <path d="M 66 67 Q 74 63 82 67" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M 98 67 Q 106 63 114 67" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" />
+                </g>
+                <g class="santa-brows santa-brows--confused">
+                  <path d="M 66 69 L 82 64" stroke="#0B1D3A" stroke-width="2.4" stroke-linecap="round" />
+                  <path d="M 98 64 L 114 69" stroke="#0B1D3A" stroke-width="2.4" stroke-linecap="round" />
+                </g>
+
+                <!-- Fluffy Folded-Paper Beard -->
+                <path
+                  d="M 46 84 C 44 108 62 124 90 124 C 118 124 136 108 134 84 C 122 92 106 90 90 92 C 74 90 58 92 46 84 Z"
+                  fill="url(#santaBeardGrad)"
+                />
+
+                <!-- Nose -->
+                <ellipse cx="90" cy="83" rx="7" ry="5.2" fill="#EA9B82" />
+                <ellipse cx="88" cy="81.5" rx="2.2" ry="1.2" fill="#FFE8DE" opacity="0.7" />
+
+                <!-- Mustache -->
+                <path
+                  d="M 90 87 C 82 84 68 86 64 95 C 74 97 84 95 90 91 C 96 95 106 97 116 95 C 112 86 98 84 90 87 Z"
+                  fill="#FFFFFF"
+                />
+
+                <!-- Mouth Expressions (Smile / Surprised 'O' on Error / Big Wholehearted Grin) -->
+                <path class="santa-mouth santa-mouth--smile" d="M 84 97 Q 90 102 96 97" stroke="#9B1B4B" stroke-width="2.2" stroke-linecap="round" fill="none" />
+                <ellipse class="santa-mouth santa-mouth--oops" cx="90" cy="99" rx="4.2" ry="5" fill="#9B1B4B" />
+                <g class="santa-mouth santa-mouth--grin">
+                  <path d="M 80 95 Q 90 97 100 95 C 99 101.5 95.5 103.8 90 103.8 C 84.5 103.8 81 101.5 80 95 Z" fill="#9B1B4B" />
+                  <g clip-path="url(#santaGrinClip)">
+                    <path d="M 79 94.5 Q 90 96.5 101 94.5 L 101 98 Q 90 99.6 79 98 Z" fill="#FFFFFF" />
+                    <ellipse cx="90" cy="102.6" rx="5.8" ry="2.8" fill="#E86D88" />
+                  </g>
+                  <path d="M 80 95 Q 90 97 100 95 C 99 101.5 95.5 103.8 90 103.8 C 84.5 103.8 81 101.5 80 95 Z" stroke="#9B1B4B" stroke-width="1.3" stroke-linejoin="round" fill="none" />
+                  <path d="M 78.5 93.8 Q 79.4 94.9 80.5 95.1" stroke="#9B1B4B" stroke-width="1.4" stroke-linecap="round" fill="none" />
+                  <path d="M 101.5 93.8 Q 100.6 94.9 99.5 95.1" stroke="#9B1B4B" stroke-width="1.4" stroke-linecap="round" fill="none" />
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="login-card">
+            <!-- Santa's White Paper Mittens Gripping Over Top Edge of Card -->
+            <div class="santa-mittens" aria-hidden="true">
+              <svg viewBox="0 0 180 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left Mitten + Berry Sleeve Cuff -->
+                <g transform="translate(18, 2)">
+                  <rect x="6" y="0" width="24" height="10" rx="5" fill="#9B1B4B" />
+                  <rect x="2" y="4" width="32" height="22" rx="11" fill="#FFFFFF" stroke="#C9DCF0" stroke-width="1.4" />
+                  <circle cx="30" cy="14" r="6.5" fill="#FFFFFF" stroke="#C9DCF0" stroke-width="1.2" />
+                </g>
+                <!-- Right Mitten + Berry Sleeve Cuff -->
+                <g transform="translate(126, 2)">
+                  <rect x="6" y="0" width="24" height="10" rx="5" fill="#9B1B4B" />
+                  <rect x="2" y="4" width="32" height="22" rx="11" fill="#FFFFFF" stroke="#C9DCF0" stroke-width="1.4" />
+                  <circle cx="6" cy="14" r="6.5" fill="#FFFFFF" stroke="#C9DCF0" stroke-width="1.2" />
+                </g>
+              </svg>
+            </div>
+          <header class="login-intro">
+            <h1 class="login-title">
+              Light up your <br />Christmas journey.
+            </h1>
+            <p class="login-subtitle">Sign in to your Brocamp student portal.</p>
+          </header>
+
+          <div class="login-form" role="group" aria-label="Student portal login">
+            <!-- Phone Number Field (+91 Prefix + 10-digit Validation) -->
+            <div class="field field--phone">
+              <label class="field__label" for="phone">Phone Number</label>
+              <div class="input-shell input-shell--phone">
+                <span class="phone-prefix" aria-hidden="true">+91</span>
+                <span class="prefix-divider" aria-hidden="true"></span>
+                <input
+                  id="phone"
+                  class="field__input field__input--phone"
+                  name="phone"
+                  type="tel"
+                  inputmode="numeric"
+                  autocomplete="tel-national"
+                  pattern="[0-9]{10}"
+                  minlength="10"
+                  maxlength="10"
+                  placeholder="Enter phone number"
+                  required
+                  aria-describedby="phone-error"
+                />
+              </div>
+              <p id="phone-error" class="field-error" role="status" aria-live="polite">
+                Santa can’t find that number
+              </p>
+            </div>
+
+            <!-- Password Field (Min 8 Characters + Pure CSS Show/Hide Eye Toggle) -->
+            <div class="field field--password">
+              <label class="field__label" for="password">Password</label>
+              <div class="input-shell input-shell--password">
+                <input
+                  id="toggle-pw"
+                  class="pw-toggle-checkbox"
+                  type="checkbox"
+                  aria-label="Show password"
+                />
+                <input
+                  id="password"
+                  class="field__input field__input--password"
+                  name="password"
+                  type="text"
+                  autocomplete="current-password"
+                  minlength="8"
+                  pattern="\S{8,}"
+                  placeholder="Enter your password"
+                  required
+                  aria-describedby="password-error"
+                />
+                <label
+                  class="pw-eye-btn"
+                  for="toggle-pw"
+                  title="Show or hide password"
+                  aria-label="Toggle password visibility"
+                >
+                  <!-- Eye Open Icon (shown when masked) -->
+                  <svg
+                    class="eye-icon eye-icon--show"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2.5 12C4.6 7.8 8.1 5.5 12 5.5C15.9 5.5 19.4 7.8 21.5 12C19.4 16.2 15.9 18.5 12 18.5C8.1 18.5 4.6 16.2 2.5 12Z"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="3"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                    />
+                  </svg>
+                  <!-- Eye Off Icon (shown when revealed) -->
+                  <svg
+                    class="eye-icon eye-icon--hide"
+                    viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 3L21 21M10.58 10.58A2 2 0 0 0 13.42 13.42M9.88 5.09A10.4 10.4 0 0 1 12 4.88C16.05 4.88 19.55 7.36 21.5 12C20.72 13.86 19.53 15.42 18.06 16.6M6.53 6.53C4.69 7.81 3.31 9.72 2.5 12C4.45 16.64 7.95 19.12 12 19.12C13.73 19.12 15.36 18.66 16.79 17.85"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </label>
+              </div>
+              <p id="password-error" class="field-error" role="status" aria-live="polite">
+                Password needs at least 8 characters (no spaces)
+              </p>
+            </div>
+
+            <div class="form-meta">
+              <a class="forgot-link" href="#forgot-help">Forgot password</a>
+            </div>
+
+            <div class="login-btn-wrap">
+              <button class="login-btn login-btn--disabled" type="button" disabled>
+                <span>Log in</span>
+                <svg
+                  class="login-btn__arrow"
+                  viewBox="0 0 20 20"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 10H16M16 10L11 5M16 10L11 15"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <a
+                class="login-btn login-btn--active"
+                href="#portal-session"
+                role="button"
+              >
+                <span>Log in</span>
+                <svg
+                  class="login-btn__arrow"
+                  viewBox="0 0 20 20"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 10H16M16 10L11 5M16 10L11 15"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <!-- Zero-JS Offline Modal for Forgot Password (:target) -->
+        <section
+          id="forgot-help"
+          class="modal-overlay"
+          aria-labelledby="forgot-help-title"
+          role="dialog"
+        >
+          <div class="modal-card">
+            <p class="modal-kicker">Brocamp Student Support</p>
+            <h2 id="forgot-help-title" class="modal-title">Reset your password</h2>
+            <p class="modal-copy">
+              Please reach out to your campus coordinator or message
+              <strong>#student-support</strong> with your registered +91 mobile number to
+              request a password reset.
+            </p>
+            <a class="modal-close" href="#">Back to sign in</a>
+          </div>
+        </section>
+
+        <!-- Zero-JS Offline Confirmation Overlay on Valid Submit (:target) -->
+        <section
+          id="portal-session"
+          class="modal-overlay"
+          aria-labelledby="portal-session-title"
+          role="dialog"
+        >
+          <div class="modal-card">
+            <p class="modal-kicker">Paper Christmas · Format Verified</p>
+            <h2 id="portal-session-title" class="modal-title">All lights are shining!</h2>
+            <p class="modal-copy">
+              Both your 10-digit phone number and password format passed validation. In the
+              live Brocamp portal, this submits directly to student authentication.
+            </p>
+            <a class="modal-close" href="#">Return to login</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

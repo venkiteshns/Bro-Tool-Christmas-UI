@@ -1,0 +1,1662 @@
+/* ==========================================================================
+   BROTOTYPE Student Portal — Paper Christmas Edition
+   Pure HTML5 + CSS3 (Zero JavaScript, Zero External Assets)
+   ========================================================================== */
+
+:root {
+  /* Mandatory Competition Palette */
+  --midnight: #0B1D3A;
+  --frost: #EAF4FF;
+  --gold: #E0A526;
+  --berry: #9B1B4B;
+
+  /* Derived Paper-Craft Tones */
+  --sky-top: #C9DEF5;
+  --sky-mid: #DCEBFB;
+  --frost-surface: #FFFFFF;
+  --midnight-muted: rgba(11, 29, 58, 0.72);
+  --midnight-subtle: rgba(11, 29, 58, 0.48);
+  --midnight-border: rgba(11, 29, 58, 0.14);
+  --gold-bright: #F7D982;
+  --berry-hover: #7D143C;
+
+  /* Typography (Offline System Stacks) */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* 8px / 4px Spacing System */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-8: 3rem;     /* 48px */
+
+  /* Radii & Motion */
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 9999px;
+  --ease-craft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Base Reset & Accessibility
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  color: var(--midnight);
+  background-color: var(--frost);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+svg {
+  display: block;
+}
+
+/* ==========================================================================
+   Portal Split-Screen Layout (Unified Frost Paper Canvas)
+   ========================================================================== */
+
+.portal {
+  position: relative;
+  display: grid;
+  grid-template-columns: 57fr 43fr;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 76% 42%, rgba(255, 255, 255, 0.82) 0%, rgba(234, 244, 255, 0.45) 42%, transparent 72%),
+    linear-gradient(115deg, var(--sky-top) 0%, var(--sky-mid) 46%, var(--frost) 100%);
+}
+
+/* ==========================================================================
+   Pure CSS Snowfall (Pauses when ANY input field has focus)
+   ========================================================================== */
+
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -1.5rem;
+  border-radius: var(--radius-pill);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 6px rgba(11, 29, 58, 0.08);
+  will-change: transform, opacity;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Mandatory: Pause snowfall while a text/tel/password input field is in focus */
+.portal:has(.field__input:focus) .snowflake {
+  animation-play-state: paused;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -1rem, 0);
+  }
+  50% {
+    transform: translate3d(var(--drift, 18px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 18px) * -0.5), 106vh, 0);
+  }
+}
+
+.snowflake--1  { left: 4%;  width: 4px; height: 4px; opacity: 0.75; --drift: 14px;  animation-duration: 13s; animation-delay: -2s; }
+.snowflake--2  { left: 9%;  width: 6px; height: 6px; opacity: 0.92; --drift: -18px; animation-duration: 10s; animation-delay: -6s; }
+.snowflake--3  { left: 15%; width: 3px; height: 3px; opacity: 0.65; --drift: 12px;  animation-duration: 16s; animation-delay: -9s; }
+.snowflake--4  { left: 21%; width: 5px; height: 5px; opacity: 0.85; --drift: 22px;  animation-duration: 11.5s; animation-delay: -1s; }
+.snowflake--5  { left: 27%; width: 7px; height: 7px; opacity: 0.8;  --drift: -14px; animation-duration: 9.5s; animation-delay: -5s; }
+.snowflake--6  { left: 33%; width: 4px; height: 4px; opacity: 0.7;  --drift: 16px;  animation-duration: 14s; animation-delay: -11s; }
+.snowflake--7  { left: 39%; width: 5px; height: 5px; opacity: 0.9;  --drift: -20px; animation-duration: 12s; animation-delay: -3s; }
+.snowflake--8  { left: 45%; width: 3px; height: 3px; opacity: 0.68; --drift: 10px;  animation-duration: 15.5s; animation-delay: -7s; }
+.snowflake--9  { left: 50%; width: 6px; height: 6px; opacity: 0.86; --drift: 18px;  animation-duration: 10.5s; animation-delay: -4s; }
+.snowflake--10 { left: 56%; width: 4px; height: 4px; opacity: 0.72; --drift: -12px; animation-duration: 13.5s; animation-delay: -8s; }
+.snowflake--11 { left: 62%; width: 6px; height: 6px; opacity: 0.65; --drift: 20px;  animation-duration: 10.8s; animation-delay: -1.5s; }
+.snowflake--12 { left: 68%; width: 4px; height: 4px; opacity: 0.55; --drift: -16px; animation-duration: 14.5s; animation-delay: -10s; }
+.snowflake--13 { left: 74%; width: 5px; height: 5px; opacity: 0.62; --drift: 15px;  animation-duration: 11s; animation-delay: -6.5s; }
+.snowflake--14 { left: 80%; width: 3px; height: 3px; opacity: 0.5;  --drift: -10px; animation-duration: 16.5s; animation-delay: -3.5s; }
+.snowflake--15 { left: 86%; width: 5px; height: 5px; opacity: 0.58; --drift: 18px;  animation-duration: 10.2s; animation-delay: -8.5s; }
+.snowflake--16 { left: 92%; width: 4px; height: 4px; opacity: 0.52; --drift: -15px; animation-duration: 13.8s; animation-delay: -0.5s; }
+.snowflake--17 { left: 96%; width: 5px; height: 5px; opacity: 0.6;  --drift: 12px;  animation-duration: 12.2s; animation-delay: -4.5s; }
+.snowflake--18 { left: 12%; width: 5px; height: 5px; opacity: 0.78; --drift: -16px; animation-duration: 14.8s; animation-delay: -7.5s; }
+.snowflake--19 { left: 29%; width: 4px; height: 4px; opacity: 0.74; --drift: 14px;  animation-duration: 12.6s; animation-delay: -12s; }
+.snowflake--20 { left: 47%; width: 6px; height: 6px; opacity: 0.82; --drift: -14px; animation-duration: 11.2s; animation-delay: -9.5s; }
+
+/* ==========================================================================
+   Two Strings of Festive Bulbs Across the Top (Both Off Initially)
+   ========================================================================== */
+
+.garland-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.garland-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bulb-cap {
+  fill: #3E5170;
+  transition: fill 400ms var(--ease-craft);
+}
+
+.bulb-glass {
+  fill: #7F95B3;
+  stroke: rgba(11, 29, 58, 0.35);
+  stroke-width: 1;
+  transition: fill 420ms var(--ease-craft), stroke 420ms var(--ease-craft), filter 420ms var(--ease-craft);
+}
+
+.bulb-filament {
+  fill: rgba(255, 255, 255, 0.32);
+  transition: fill 420ms var(--ease-craft);
+}
+
+.bulb-halo {
+  opacity: 0;
+  transition: opacity 480ms var(--ease-craft);
+}
+
+/* ==========================================================================
+   Left Festive Panel — Folded-Paper Diorama
+   ========================================================================== */
+
+.festive-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding-top: 2rem;
+}
+
+.festive-header {
+  position: relative;
+  z-index: 9;
+  padding: 0.75rem var(--space-8) 0;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--midnight);
+}
+
+.wordmark__bro {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.44rem;
+  margin-right: 0.2rem;
+  border-radius: 0.25rem;
+  background-color: var(--midnight);
+  color: var(--frost);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.wordmark__totype {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.wordmark__hat {
+  position: absolute;
+  top: -0.82rem;
+  left: -0.46rem;
+  width: 1.75rem;
+  height: 1.4rem;
+  transform: rotate(-14deg);
+  transform-origin: 45% 80%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(11, 29, 58, 0.2));
+}
+
+.wordmark__snow {
+  position: absolute;
+  top: -0.2rem;
+  right: -0.18rem;
+  width: 1.48rem;
+  height: 0.68rem;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(11, 29, 58, 0.14));
+}
+
+.wordmark__stars {
+  position: absolute;
+  top: -0.45rem;
+  right: -1.36rem;
+  width: 1.48rem;
+  height: 1.28rem;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 3px rgba(224, 165, 38, 0.35));
+  transition: filter 480ms var(--ease-craft), transform 480ms var(--ease-craft);
+}
+
+.wordmark__sparkle {
+  transform-origin: 4.5px 4.5px;
+  animation: logoSparkle 3.6s ease-in-out infinite;
+}
+
+.wordmark__sparkle-dot {
+  animation: logoSparkle 3.6s 1.4s ease-in-out infinite;
+}
+
+@keyframes logoSparkle {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.76);
+  }
+}
+
+.diorama-wrap {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  margin-top: auto;
+}
+
+.paper-svg {
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 4.5rem);
+  overflow: visible;
+}
+
+/* Initial Subdued States for Interactive Paper Elements */
+.paper-star {
+  opacity: 0.62;
+  transition: opacity 480ms var(--ease-craft), filter 480ms var(--ease-craft);
+}
+
+.star-aura {
+  opacity: 0;
+  transition: opacity 550ms var(--ease-craft);
+}
+
+.cabin-window {
+  fill: #2A4166;
+  stroke: #0B1D3A;
+  stroke-width: 1.4;
+  transition: fill 520ms var(--ease-craft), filter 520ms var(--ease-craft);
+}
+
+.cabin-aura {
+  opacity: 0;
+  transition: opacity 600ms var(--ease-craft);
+}
+
+.hero-halo {
+  opacity: 0;
+  transition: opacity 700ms var(--ease-craft);
+}
+
+/* ==========================================================================
+   Flying Santa Sleigh Running Across Portal Sky (Pure CSS Animation)
+   ========================================================================== */
+
+.sleigh-track {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  --sleigh-w: 15.5rem;
+  --sleigh-top: 23vh;
+  --coaster-y: 1vh;
+  --sleigh-dur: 18s;
+  --gift-fall: 48vh;
+}
+
+.sleigh-runner {
+  position: absolute;
+  top: var(--sleigh-top);
+  left: 0;
+  width: var(--sleigh-w);
+  transform-origin: 38% 52%;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: sleighFly var(--sleigh-dur) linear infinite;
+}
+
+.sleigh-svg {
+  width: 100%;
+  height: auto;
+}
+
+.sleigh-gift-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sleigh-gift {
+  position: absolute;
+  width: 1.45rem;
+  margin-left: -0.725rem;
+  margin-top: -0.725rem;
+  opacity: 0;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: sleighGiftDrop var(--sleigh-dur) linear infinite;
+}
+
+.sleigh-gift svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sleigh-gift--1 {
+  left: calc(6.63vw + 0.38 * var(--sleigh-w));
+  top: calc(var(--sleigh-top) + -10.62 * var(--coaster-y) + 0.152 * var(--sleigh-w));
+  --gift-sway: 14px;
+  animation-delay: 2.52s;
+}
+
+.sleigh-gift--2 {
+  left: calc(18.67vw + 0.38 * var(--sleigh-w));
+  top: calc(var(--sleigh-top) + -12.53 * var(--coaster-y) + 0.152 * var(--sleigh-w));
+  width: 1.3rem;
+  margin-left: -0.650rem;
+  margin-top: -0.650rem;
+  --gift-sway: -16px;
+  animation-delay: 3.6s;
+}
+
+.sleigh-gift--3 {
+  left: calc(27.91vw + 0.38 * var(--sleigh-w));
+  top: calc(var(--sleigh-top) + 2.48 * var(--coaster-y) + 0.152 * var(--sleigh-w));
+  width: 1.55rem;
+  margin-left: -0.775rem;
+  margin-top: -0.775rem;
+  --gift-sway: 18px;
+  animation-delay: 4.68s;
+}
+
+.sleigh-gift--4 {
+  left: calc(44.87vw + 0.38 * var(--sleigh-w));
+  top: calc(var(--sleigh-top) + 14.61 * var(--coaster-y) + 0.152 * var(--sleigh-w));
+  --gift-sway: -14px;
+  animation-delay: 6.12s;
+}
+
+.sleigh-gift--5 {
+  left: calc(44.03vw + 0.38 * var(--sleigh-w));
+  top: calc(var(--sleigh-top) + -12.83 * var(--coaster-y) + 0.152 * var(--sleigh-w));
+  width: 1.32rem;
+  margin-left: -0.660rem;
+  margin-top: -0.660rem;
+  --gift-sway: 16px;
+  animation-delay: 8.28s;
+}
+
+.sleigh-gift--6 {
+  left: calc(37.37vw + 0.38 * var(--sleigh-w));
+  top: calc(var(--sleigh-top) + 11.68 * var(--coaster-y) + 0.152 * var(--sleigh-w));
+  width: 1.58rem;
+  margin-left: -0.790rem;
+  margin-top: -0.790rem;
+  --gift-sway: -18px;
+  animation-delay: 10.08s;
+}
+
+.sleigh-gift--7 {
+  left: calc(56.24vw + 0.38 * var(--sleigh-w));
+  top: calc(var(--sleigh-top) + 7.62 * var(--coaster-y) + 0.152 * var(--sleigh-w));
+  --gift-sway: 12px;
+  animation-delay: 11.52s;
+}
+
+.sleigh-gift--8 {
+  left: calc(69.50vw + 0.38 * var(--sleigh-w));
+  top: calc(var(--sleigh-top) + -11.60 * var(--coaster-y) + 0.152 * var(--sleigh-w));
+  width: 1.35rem;
+  margin-left: -0.675rem;
+  margin-top: -0.675rem;
+  --gift-sway: -15px;
+  animation-delay: 12.96s;
+}
+
+.sleigh-gift--9 {
+  left: calc(86.82vw + 0.38 * var(--sleigh-w));
+  top: calc(var(--sleigh-top) + 8.91 * var(--coaster-y) + 0.152 * var(--sleigh-w));
+  --gift-sway: 15px;
+  animation-delay: 14.76s;
+}
+
+@keyframes sleighFly {
+    0% { transform: translate3d(-24.00vw, calc(  6.00 * var(--coaster-y)), 0) rotate(  -0.0deg); opacity: 0; }
+    1% { transform: translate3d(-21.53vw, calc(  5.96 * var(--coaster-y)), 0) rotate(  -1.9deg); }
+    2% { transform: translate3d(-19.07vw, calc(  5.71 * var(--coaster-y)), 0) rotate(  -5.7deg); }
+    3% { transform: translate3d(-16.63vw, calc(  5.20 * var(--coaster-y)), 0) rotate(  -9.3deg); opacity: 1; }
+    4% { transform: translate3d(-14.23vw, calc(  4.48 * var(--coaster-y)), 0) rotate( -12.6deg); }
+    5% { transform: translate3d(-11.87vw, calc(  3.54 * var(--coaster-y)), 0) rotate( -15.9deg); }
+    6% { transform: translate3d( -9.57vw, calc(  2.41 * var(--coaster-y)), 0) rotate( -19.4deg); }
+    7% { transform: translate3d( -7.34vw, calc(  1.06 * var(--coaster-y)), 0) rotate( -23.1deg); }
+    8% { transform: translate3d( -5.19vw, calc( -0.48 * var(--coaster-y)), 0) rotate( -26.4deg); }
+    9% { transform: translate3d( -3.13vw, calc( -2.17 * var(--coaster-y)), 0) rotate( -28.7deg); }
+   10% { transform: translate3d( -1.12vw, calc( -3.93 * var(--coaster-y)), 0) rotate( -29.9deg); }
+   11% { transform: translate3d(  0.84vw, calc( -5.70 * var(--coaster-y)), 0) rotate( -30.3deg); }
+   12% { transform: translate3d(  2.77vw, calc( -7.45 * var(--coaster-y)), 0) rotate( -29.7deg); }
+   13% { transform: translate3d(  4.70vw, calc( -9.10 * var(--coaster-y)), 0) rotate( -28.0deg); }
+   14% { transform: translate3d(  6.63vw, calc(-10.62 * var(--coaster-y)), 0) rotate( -25.6deg); }
+   15% { transform: translate3d(  8.59vw, calc(-11.98 * var(--coaster-y)), 0) rotate( -22.2deg); }
+   16% { transform: translate3d( 10.57vw, calc(-13.10 * var(--coaster-y)), 0) rotate( -17.5deg); }
+   17% { transform: translate3d( 12.60vw, calc(-13.90 * var(--coaster-y)), 0) rotate( -10.6deg); }
+   18% { transform: translate3d( 14.67vw, calc(-14.20 * var(--coaster-y)), 0) rotate(   0.8deg); }
+   19% { transform: translate3d( 16.72vw, calc(-13.75 * var(--coaster-y)), 0) rotate(  15.4deg); }
+   20% { transform: translate3d( 18.67vw, calc(-12.53 * var(--coaster-y)), 0) rotate(  28.1deg); }
+   21% { transform: translate3d( 20.46vw, calc(-10.74 * var(--coaster-y)), 0) rotate(  36.5deg); }
+   22% { transform: translate3d( 22.13vw, calc( -8.58 * var(--coaster-y)), 0) rotate(  42.5deg); }
+   23% { transform: translate3d( 23.70vw, calc( -6.14 * var(--coaster-y)), 0) rotate(  47.4deg); }
+   24% { transform: translate3d( 25.17vw, calc( -3.46 * var(--coaster-y)), 0) rotate(  51.7deg); }
+   25% { transform: translate3d( 26.55vw, calc( -0.56 * var(--coaster-y)), 0) rotate(  54.6deg); }
+   26% { transform: translate3d( 27.91vw, calc(  2.48 * var(--coaster-y)), 0) rotate(  55.6deg); }
+   27% { transform: translate3d( 29.30vw, calc(  5.59 * var(--coaster-y)), 0) rotate(  54.4deg); }
+   28% { transform: translate3d( 30.81vw, calc(  8.66 * var(--coaster-y)), 0) rotate(  50.1deg); }
+   29% { transform: translate3d( 32.56vw, calc( 11.52 * var(--coaster-y)), 0) rotate(  42.0deg); }
+   30% { transform: translate3d( 34.65vw, calc( 13.88 * var(--coaster-y)), 0) rotate(  29.0deg); }
+   31% { transform: translate3d( 37.08vw, calc( 15.35 * var(--coaster-y)), 0) rotate(  13.7deg); }
+   32% { transform: translate3d( 39.69vw, calc( 15.85 * var(--coaster-y)), 0) rotate(   0.9deg); }
+   33% { transform: translate3d( 42.32vw, calc( 15.55 * var(--coaster-y)), 0) rotate(  -9.0deg); }
+   34% { transform: translate3d( 44.87vw, calc( 14.61 * var(--coaster-y)), 0) rotate( -17.4deg); }
+   35% { transform: translate3d( 47.29vw, calc( 13.12 * var(--coaster-y)), 0) rotate( -26.0deg); }
+   36% { transform: translate3d( 49.51vw, calc( 11.08 * var(--coaster-y)), 0) rotate( -35.7deg); }
+   37% { transform: translate3d( 51.41vw, calc(  8.49 * var(--coaster-y)), 0) rotate( -46.9deg); }
+   38% { transform: translate3d( 52.89vw, calc(  5.38 * var(--coaster-y)), 0) rotate( -60.8deg); }
+   39% { transform: translate3d( 53.74vw, calc(  1.86 * var(--coaster-y)), 0) rotate( -79.1deg); }
+   40% { transform: translate3d( 53.77vw, calc( -1.79 * var(--coaster-y)), 0) rotate( -99.1deg); }
+   41% { transform: translate3d( 53.05vw, calc( -5.16 * var(--coaster-y)), 0) rotate(-117.0deg); }
+   42% { transform: translate3d( 51.77vw, calc( -7.99 * var(--coaster-y)), 0) rotate(-133.3deg); }
+   43% { transform: translate3d( 50.09vw, calc(-10.14 * var(--coaster-y)), 0) rotate(-147.5deg); }
+   44% { transform: translate3d( 48.17vw, calc(-11.63 * var(--coaster-y)), 0) rotate(-159.0deg); }
+   45% { transform: translate3d( 46.13vw, calc(-12.52 * var(--coaster-y)), 0) rotate(-169.4deg); }
+   46% { transform: translate3d( 44.03vw, calc(-12.83 * var(--coaster-y)), 0) rotate(-179.8deg); }
+   47% { transform: translate3d( 41.93vw, calc(-12.54 * var(--coaster-y)), 0) rotate(-190.3deg); }
+   48% { transform: translate3d( 39.89vw, calc(-11.67 * var(--coaster-y)), 0) rotate(-200.6deg); }
+   49% { transform: translate3d( 37.97vw, calc(-10.19 * var(--coaster-y)), 0) rotate(-212.1deg); }
+   50% { transform: translate3d( 36.28vw, calc( -8.07 * var(--coaster-y)), 0) rotate(-226.2deg); }
+   51% { transform: translate3d( 34.97vw, calc( -5.27 * var(--coaster-y)), 0) rotate(-241.9deg); }
+   52% { transform: translate3d( 34.18vw, calc( -1.93 * var(--coaster-y)), 0) rotate(-257.5deg); }
+   53% { transform: translate3d( 33.99vw, calc(  1.71 * var(--coaster-y)), 0) rotate(-273.5deg); }
+   54% { transform: translate3d( 34.48vw, calc(  5.39 * var(--coaster-y)), 0) rotate(-289.7deg); }
+   55% { transform: translate3d( 35.63vw, calc(  8.82 * var(--coaster-y)), 0) rotate(-305.4deg); }
+   56% { transform: translate3d( 37.37vw, calc( 11.68 * var(--coaster-y)), 0) rotate(-321.4deg); }
+   57% { transform: translate3d( 39.59vw, calc( 13.74 * var(--coaster-y)), 0) rotate(-336.3deg); }
+   58% { transform: translate3d( 42.08vw, calc( 14.94 * var(--coaster-y)), 0) rotate(-348.8deg); }
+   59% { transform: translate3d( 44.69vw, calc( 15.35 * var(--coaster-y)), 0) rotate(-359.4deg); }
+   60% { transform: translate3d( 47.31vw, calc( 15.04 * var(--coaster-y)), 0) rotate(-369.2deg); }
+   61% { transform: translate3d( 49.84vw, calc( 14.05 * var(--coaster-y)), 0) rotate(-379.0deg); }
+   62% { transform: translate3d( 52.21vw, calc( 12.41 * var(--coaster-y)), 0) rotate(-389.0deg); }
+   63% { transform: translate3d( 54.34vw, calc( 10.20 * var(--coaster-y)), 0) rotate(-398.0deg); }
+   64% { transform: translate3d( 56.24vw, calc(  7.62 * var(--coaster-y)), 0) rotate(-403.9deg); }
+   65% { transform: translate3d( 57.96vw, calc(  4.85 * var(--coaster-y)), 0) rotate(-407.6deg); }
+   66% { transform: translate3d( 59.55vw, calc(  2.02 * var(--coaster-y)), 0) rotate(-409.7deg); }
+   67% { transform: translate3d( 61.07vw, calc( -0.81 * var(--coaster-y)), 0) rotate(-410.2deg); }
+   68% { transform: translate3d( 62.57vw, calc( -3.57 * var(--coaster-y)), 0) rotate(-409.2deg); }
+   69% { transform: translate3d( 64.09vw, calc( -6.18 * var(--coaster-y)), 0) rotate(-406.1deg); }
+   70% { transform: translate3d( 65.70vw, calc( -8.55 * var(--coaster-y)), 0) rotate(-399.5deg); }
+   71% { transform: translate3d( 67.50vw, calc(-10.44 * var(--coaster-y)), 0) rotate(-387.8deg); }
+   72% { transform: translate3d( 69.50vw, calc(-11.60 * var(--coaster-y)), 0) rotate(-372.3deg); }
+   73% { transform: translate3d( 71.62vw, calc(-11.81 * var(--coaster-y)), 0) rotate(-355.3deg); }
+   74% { transform: translate3d( 73.70vw, calc(-11.09 * var(--coaster-y)), 0) rotate(-340.0deg); }
+   75% { transform: translate3d( 75.63vw, calc( -9.60 * var(--coaster-y)), 0) rotate(-327.8deg); }
+   76% { transform: translate3d( 77.38vw, calc( -7.56 * var(--coaster-y)), 0) rotate(-318.8deg); }
+   77% { transform: translate3d( 78.97vw, calc( -5.11 * var(--coaster-y)), 0) rotate(-312.6deg); }
+   78% { transform: translate3d( 80.47vw, calc( -2.42 * var(--coaster-y)), 0) rotate(-309.5deg); }
+   79% { transform: translate3d( 81.94vw, calc(  0.42 * var(--coaster-y)), 0) rotate(-308.4deg); }
+   80% { transform: translate3d( 83.43vw, calc(  3.33 * var(--coaster-y)), 0) rotate(-309.2deg); }
+   81% { transform: translate3d( 85.03vw, calc(  6.21 * var(--coaster-y)), 0) rotate(-312.7deg); }
+   82% { transform: translate3d( 86.82vw, calc(  8.91 * var(--coaster-y)), 0) rotate(-320.1deg); }
+   83% { transform: translate3d( 88.93vw, calc( 11.08 * var(--coaster-y)), 0) rotate(-334.5deg); }
+   84% { transform: translate3d( 91.40vw, calc( 12.12 * var(--coaster-y)), 0) rotate(-355.9deg); }
+   85% { transform: translate3d( 93.94vw, calc( 11.65 * var(--coaster-y)), 0) rotate(-376.8deg); }
+   86% { transform: translate3d( 96.26vw, calc( 10.01 * var(--coaster-y)), 0) rotate(-390.9deg); }
+   87% { transform: translate3d( 98.33vw, calc(  7.78 * var(--coaster-y)), 0) rotate(-397.6deg); }
+   88% { transform: translate3d(100.24vw, calc(  5.33 * var(--coaster-y)), 0) rotate(-400.7deg); }
+   89% { transform: translate3d(102.07vw, calc(  2.82 * var(--coaster-y)), 0) rotate(-401.8deg); }
+   90% { transform: translate3d(103.85vw, calc(  0.35 * var(--coaster-y)), 0) rotate(-401.2deg); }
+   91% { transform: translate3d(105.64vw, calc( -2.00 * var(--coaster-y)), 0) rotate(-398.6deg); }
+   92% { transform: translate3d(107.50vw, calc( -4.12 * var(--coaster-y)), 0) rotate(-393.7deg); }
+   93% { transform: translate3d(109.45vw, calc( -5.89 * var(--coaster-y)), 0) rotate(-385.9deg); }
+   94% { transform: translate3d(111.53vw, calc( -7.16 * var(--coaster-y)), 0) rotate(-376.9deg); }
+   95% { transform: translate3d(113.69vw, calc( -7.91 * var(--coaster-y)), 0) rotate(-368.5deg); }
+   96% { transform: translate3d(115.89vw, calc( -8.19 * var(--coaster-y)), 0) rotate(-361.0deg); }
+   97% { transform: translate3d(118.09vw, calc( -8.06 * var(--coaster-y)), 0) rotate(-354.9deg); opacity: 1; }
+   98% { transform: translate3d(120.28vw, calc( -7.63 * var(--coaster-y)), 0) rotate(-351.2deg); }
+   99% { transform: translate3d(122.47vw, calc( -7.05 * var(--coaster-y)), 0) rotate(-350.1deg); }
+  100% { transform: translate3d(124.67vw, calc( -6.50 * var(--coaster-y)), 0) rotate(-351.8deg); opacity: 0; }
+}
+
+@keyframes sleighGiftDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.32) rotate(-14deg);
+  }
+  1.5% {
+    opacity: 1;
+    transform: translate3d(calc(var(--gift-sway, 14px) * 0.5), 10px, 0) scale(1.06) rotate(8deg);
+  }
+  7% {
+    opacity: 1;
+    transform: translate3d(calc(var(--gift-sway, 14px) * -0.7), calc(var(--gift-fall) * 0.25), 0) scale(1) rotate(-12deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate3d(calc(var(--gift-sway, 14px) * 0.8), calc(var(--gift-fall) * 0.62), 0) scale(1) rotate(10deg);
+  }
+  21% {
+    opacity: 1;
+    transform: translate3d(calc(var(--gift-sway, 14px) * -0.3), calc(var(--gift-fall) * 0.94), 0) scale(0.96) rotate(-5deg);
+  }
+  25%,
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--gift-sway, 14px) * -0.3), var(--gift-fall), 0) scale(0.78) rotate(0deg);
+  }
+}
+
+/* ==========================================================================
+   Right Login Panel — Standard Elevated Container Card on Frost Canvas
+   ========================================================================== */
+
+.login-panel {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5.5rem var(--space-6) var(--space-6);
+}
+
+.login-card-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Peeking Hide-and-Seek Santa Over Top of Login Card */
+.santa-peek {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 1.15rem);
+  z-index: 1;
+  width: 8.75rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.santa-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 -2px 10px rgba(11, 29, 58, 0.1));
+}
+
+.santa-head {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: santaHideAndSeek 6.5s ease-in-out infinite;
+  transition: transform 350ms var(--ease-craft);
+}
+
+.santa-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: santaBlink 4.6s ease-in-out infinite;
+}
+
+@keyframes santaHideAndSeek {
+  0%, 14%   { transform: translateY(18px) rotate(-1.5deg); }
+  28%, 56%  { transform: translateY(-2px) rotate(1.5deg); }
+  70%, 82%  { transform: translateY(14px) rotate(-1deg); }
+  92%, 100% { transform: translateY(18px) rotate(-1.5deg); }
+}
+
+@keyframes santaSmileHide {
+  0%, 18%   { opacity: 1; }
+  26%, 58%  { opacity: 0; }
+  66%, 100% { opacity: 1; }
+}
+
+@keyframes santaGrinShow {
+  0%, 18%   { opacity: 0; transform: scale(0.82); }
+  28%, 56%  { opacity: 1; transform: scale(1); }
+  66%, 100% { opacity: 0; transform: scale(0.82); }
+}
+
+@keyframes santaCheekGlow {
+  0%, 18%   { opacity: 0.24; }
+  28%, 56%  { opacity: 0.42; }
+  66%, 100% { opacity: 0.24; }
+}
+
+@keyframes santaBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96%           { transform: scaleY(0.12); }
+}
+
+/* Default Expression Visibility */
+.santa-eyes--happy,
+.santa-eyes--surprised,
+.santa-brows--confused,
+.santa-mouth--oops {
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.santa-mouth--grin {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: santaGrinShow 6.5s ease-in-out infinite;
+  transition: opacity 220ms ease, transform 220ms var(--ease-craft);
+}
+
+.santa-eyes--normal,
+.santa-brows--normal {
+  opacity: 1;
+  transition: opacity 220ms ease;
+}
+
+.santa-mouth--smile {
+  opacity: 1;
+  animation: santaSmileHide 6.5s ease-in-out infinite;
+  transition: opacity 220ms ease;
+}
+
+.santa-cheek {
+  animation: santaCheekGlow 6.5s ease-in-out infinite;
+  transition: opacity 220ms ease;
+}
+
+/* Mittens Gripping Over Top Edge of Card */
+.santa-mittens {
+  position: absolute;
+  top: -0.78rem;
+  left: 50%;
+  z-index: 4;
+  width: 8.75rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Reactive Santa Expressions (Pure CSS :has()) */
+/* Note: Focusing inputs never pauses Santa's hide-and-seek animation */
+
+/* Password Focused (masked) -> Shy happy crescent eyes while continuing to peek */
+.portal:has(#password:focus) .santa-eyes--normal,
+.portal:has(#password:focus) .santa-brows--normal {
+  opacity: 0;
+}
+
+.portal:has(#password:focus) .santa-eyes--happy {
+  opacity: 1;
+}
+
+/* Password Revealed via Eye Toggle -> Wide Surprised Eyes while continuing to peek */
+.portal:has(#toggle-pw:checked) .santa-eyes--normal,
+.portal:has(#toggle-pw:checked) .santa-eyes--happy {
+  opacity: 0;
+}
+
+.portal:has(#toggle-pw:checked) .santa-eyes--surprised {
+  opacity: 1;
+}
+
+/* Blur Validation Error -> Confused Brows & "Oops" Mouth (:user-invalid) */
+.portal:has(#phone:user-invalid:not(:placeholder-shown)) .santa-brows--normal,
+.portal:has(#phone:user-invalid:not(:placeholder-shown)) .santa-mouth--smile,
+.portal:has(#phone:user-invalid:not(:placeholder-shown)) .santa-mouth--grin,
+.portal:has(#password:user-invalid:not(:placeholder-shown)) .santa-brows--normal,
+.portal:has(#password:user-invalid:not(:placeholder-shown)) .santa-mouth--smile,
+.portal:has(#password:user-invalid:not(:placeholder-shown)) .santa-mouth--grin {
+  animation: none;
+  opacity: 0;
+}
+
+.portal:has(#phone:user-invalid:not(:placeholder-shown)) .santa-cheek,
+.portal:has(#password:user-invalid:not(:placeholder-shown)) .santa-cheek {
+  animation: none;
+  opacity: 0.24;
+}
+
+.portal:has(#phone:user-invalid:not(:placeholder-shown)) .santa-brows--confused,
+.portal:has(#phone:user-invalid:not(:placeholder-shown)) .santa-mouth--oops,
+.portal:has(#password:user-invalid:not(:placeholder-shown)) .santa-brows--confused,
+.portal:has(#password:user-invalid:not(:placeholder-shown)) .santa-mouth--oops {
+  opacity: 1;
+}
+
+/* Both Fields Valid -> Santa Pops Up & Stays Smiling Wholeheartedly */
+.portal:has(#phone:valid):has(#password:valid) .santa-head {
+  animation: none;
+  transform: translateY(-4px);
+}
+
+.portal:has(#phone:valid):has(#password:valid) .santa-eyes--normal,
+.portal:has(#phone:valid):has(#password:valid) .santa-mouth--smile,
+.portal:has(#phone:valid):has(#password:valid) .santa-brows--confused,
+.portal:has(#phone:valid):has(#password:valid) .santa-mouth--oops {
+  animation: none;
+  opacity: 0;
+}
+
+.portal:has(#phone:valid):has(#password:valid) .santa-eyes--happy,
+.portal:has(#phone:valid):has(#password:valid) .santa-mouth--grin {
+  animation: none;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.portal:has(#phone:valid):has(#password:valid) .santa-cheek {
+  animation: none;
+  opacity: 0.45;
+}
+
+.portal:has(#phone:valid):has(#password:valid):has(#toggle-pw:checked) .santa-eyes--happy {
+  opacity: 0;
+}
+
+.portal:has(#phone:valid):has(#password:valid):has(#toggle-pw:checked) .santa-eyes--surprised {
+  opacity: 1;
+}
+
+.login-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 2.35rem 2.25rem 2.25rem;
+  border: 1px solid rgba(11, 29, 58, 0.08);
+  border-radius: 1.5rem;
+  background-color: var(--frost-surface);
+  box-shadow:
+    0 20px 50px -12px rgba(11, 29, 58, 0.12),
+    0 4px 14px rgba(11, 29, 58, 0.04);
+}
+
+.login-intro {
+  margin-bottom: var(--space-5);
+}
+
+.login-title {
+  font-size: clamp(1.65rem, 2.2vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  color: var(--midnight);
+}
+
+.login-subtitle {
+  margin-top: var(--space-2);
+  font-size: 0.9375rem;
+  color: var(--midnight-muted);
+}
+
+/* Form Controls (Standard Container Inputs) */
+.login-form {
+  margin-top: var(--space-4);
+}
+
+.field + .field {
+  margin-top: var(--space-2);
+}
+
+.field__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--midnight);
+}
+
+.input-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 3.375rem; /* 54px */
+  padding-inline: 1.125rem;
+  border: 1.5px solid var(--midnight-border);
+  border-radius: var(--radius-pill);
+  background-color: #F4F9FF;
+  transition: border-color 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+}
+
+.input-shell:focus-within {
+  border-color: var(--gold);
+  background-color: var(--frost-surface);
+  box-shadow: 0 0 0 4px rgba(224, 165, 38, 0.18);
+}
+
+.phone-prefix {
+  flex-shrink: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--midnight);
+}
+
+.prefix-divider {
+  width: 1px;
+  height: 1.25rem;
+  margin-inline: var(--space-3);
+  background-color: rgba(11, 29, 58, 0.15);
+}
+
+.field__input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 0.96875rem;
+  font-weight: 500;
+  color: var(--midnight);
+}
+
+/* Pure-CSS Show/Hide Password Masking (Zero JS) */
+.pw-toggle-checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.field__input--password {
+  -webkit-text-security: disc;
+}
+
+.pw-toggle-checkbox:checked ~ .field__input--password {
+  -webkit-text-security: none;
+}
+
+.pw-eye-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: var(--space-2);
+  margin-right: -0.375rem;
+  border-radius: var(--radius-pill);
+  color: var(--midnight-subtle);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.pw-eye-btn:hover {
+  color: var(--midnight);
+  background-color: rgba(11, 29, 58, 0.06);
+}
+
+.pw-toggle-checkbox:focus-visible ~ .pw-eye-btn {
+  outline: 2px solid var(--midnight);
+  outline-offset: 2px;
+}
+
+.eye-icon--hide {
+  display: none;
+}
+
+.pw-toggle-checkbox:checked ~ .pw-eye-btn .eye-icon--show {
+  display: none;
+}
+
+.pw-toggle-checkbox:checked ~ .pw-eye-btn .eye-icon--hide {
+  display: block;
+  color: var(--berry);
+}
+
+.field__input::placeholder {
+  color: rgba(11, 29, 58, 0.42);
+  font-weight: 400;
+}
+
+/* Validation Error (CSS :user-invalid: Hidden Initially & While First Typing, Persists After Blur Until Valid) */
+.field-error {
+  min-height: 1.375rem;
+  margin-top: 0.375rem;
+  padding-left: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--berry);
+  opacity: 0;
+  transform: translateY(-3px);
+  transition: opacity 200ms ease, transform 200ms ease;
+  pointer-events: none;
+}
+
+.field--phone:has(#phone:user-invalid:not(:placeholder-shown)) .input-shell,
+.field--password:has(#password:user-invalid:not(:placeholder-shown)) .input-shell {
+  border-color: var(--berry);
+  box-shadow: 0 0 0 4px rgba(155, 27, 75, 0.12);
+}
+
+.field--phone:has(#phone:user-invalid:not(:placeholder-shown)) .field-error,
+.field--password:has(#password:user-invalid:not(:placeholder-shown)) .field-error {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Valid Input Subtle Gold Ring */
+.field:has(.field__input:valid) .input-shell {
+  border-color: rgba(224, 165, 38, 0.78);
+}
+
+/* Forgot Password Link */
+.form-meta {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-1);
+}
+
+.forgot-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--berry);
+  text-decoration: none;
+  border-radius: 0.25rem;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: color 180ms ease;
+}
+
+.forgot-link:hover {
+  color: var(--berry-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.forgot-link:focus-visible,
+.login-btn:focus-visible,
+.modal-close:focus-visible {
+  outline: 2px solid var(--midnight);
+  outline-offset: 3px;
+}
+
+/* Login Button (Native Disabled Until Both Inputs Are Valid, Smooth Berry Fade) */
+.login-btn-wrap {
+  position: relative;
+  margin-top: var(--space-5);
+  border-radius: var(--radius-pill);
+  cursor: not-allowed;
+}
+
+.login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 3.375rem; /* 54px */
+  padding-inline: var(--space-5);
+  border: 1px solid rgba(11, 29, 58, 0.08);
+  border-radius: var(--radius-pill);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    opacity 280ms var(--ease-craft),
+    visibility 280ms var(--ease-craft),
+    background-color 280ms var(--ease-craft),
+    border-color 280ms var(--ease-craft),
+    color 280ms var(--ease-craft),
+    box-shadow 280ms var(--ease-craft),
+    transform 200ms var(--ease-craft);
+}
+
+.login-btn--disabled {
+  position: relative;
+  z-index: 1;
+  background-color: rgba(11, 29, 58, 0.22);
+  color: rgba(255, 255, 255, 0.88);
+  pointer-events: none;
+}
+
+.login-btn--active {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-color: var(--berry);
+  background: linear-gradient(135deg, var(--berry) 0%, #7C133B 100%);
+  color: var(--frost);
+  box-shadow: 0 10px 24px -6px rgba(155, 27, 75, 0.44);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.login-btn__arrow {
+  transition: transform 220ms var(--ease-craft);
+}
+
+/* Active Berry Button & Clickable When Both Fields Pass Validation */
+.login-form:has(#phone:valid):has(#password:valid) .login-btn-wrap {
+  cursor: pointer;
+}
+
+.login-form:has(#phone:valid):has(#password:valid) .login-btn--disabled {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.login-form:has(#phone:valid):has(#password:valid) .login-btn--active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.login-form:has(#phone:valid):has(#password:valid) .login-btn--active:hover {
+  background: linear-gradient(135deg, #AB2055 0%, var(--berry) 100%);
+  box-shadow: 0 14px 28px -6px rgba(155, 27, 75, 0.54), 0 0 0 1px rgba(224, 165, 38, 0.45);
+  transform: translateY(-1px);
+}
+
+.login-form:has(#phone:valid):has(#password:valid) .login-btn--active:hover .login-btn__arrow {
+  transform: translateX(3px);
+}
+
+.login-form:has(#phone:valid):has(#password:valid) .login-btn--active:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Signature Feature: Light Up Your Christmas (CSS :has() State Rules)
+   ========================================================================== */
+
+/* 1. Valid Phone Number -> String 1 + Gold Origami Stars */
+.portal:has(#phone:valid) .bulb-string--1 .garland-wire {
+  stroke-opacity: 0.65;
+}
+
+.portal:has(#phone:valid) .bulb-string--1 .bulb-cap {
+  fill: var(--gold);
+}
+
+.portal:has(#phone:valid) .bulb-string--1 .bulb-glass {
+  fill: var(--gold);
+  stroke: #FFF4CC;
+  filter: drop-shadow(0 0 6px rgba(224, 165, 38, 0.82));
+}
+
+.portal:has(#phone:valid) .bulb-string--1 .bulb-filament {
+  fill: #FFFFFF;
+}
+
+.portal:has(#phone:valid) .bulb-string--1 .bulb-halo {
+  opacity: 1;
+}
+
+.portal:has(#phone:valid) .bulb-string--1 .bulb--a {
+  animation: gentleTwinkle 3.2s ease-in-out infinite;
+}
+
+.portal:has(#phone:valid) .bulb-string--1 .bulb--b {
+  animation: gentleTwinkle 3.2s 0.9s ease-in-out infinite;
+}
+
+.portal:has(#phone:valid) .bulb-string--1 .bulb--c {
+  animation: gentleTwinkle 3.2s 1.7s ease-in-out infinite;
+}
+
+.portal:has(#phone:valid) .paper-star {
+  opacity: 1;
+  filter: url(#starGlow);
+}
+
+.portal:has(#phone:valid) .star-aura {
+  opacity: 0.85;
+}
+
+.portal:has(#phone:valid) .wordmark__stars,
+.portal:has(#password:valid) .wordmark__stars {
+  filter: drop-shadow(0 0 7px rgba(224, 165, 38, 0.85));
+}
+
+/* 2. Valid Password -> String 2 + Warm Gold Cabin Windows (Independent) */
+.portal:has(#password:valid) .bulb-string--2 .garland-wire {
+  stroke-opacity: 0.65;
+}
+
+.portal:has(#password:valid) .bulb-string--2 .bulb-cap {
+  fill: var(--gold);
+}
+
+.portal:has(#password:valid) .bulb-string--2 .bulb-glass {
+  fill: var(--gold);
+  stroke: #FFF4CC;
+  filter: drop-shadow(0 0 6px rgba(224, 165, 38, 0.8));
+}
+
+.portal:has(#password:valid) .bulb-string--2 .bulb--berry .bulb-glass {
+  fill: var(--berry);
+  stroke: #FFD6E5;
+  filter: drop-shadow(0 0 7px rgba(155, 27, 75, 0.86));
+}
+
+.portal:has(#password:valid) .bulb-string--2 .bulb-filament {
+  fill: #FFFFFF;
+}
+
+.portal:has(#password:valid) .bulb-string--2 .bulb-halo {
+  opacity: 1;
+}
+
+.portal:has(#password:valid) .bulb-string--2 .bulb--a {
+  animation: gentleTwinkle 3.4s 0.4s ease-in-out infinite;
+}
+
+.portal:has(#password:valid) .bulb-string--2 .bulb--b {
+  animation: gentleTwinkle 3.4s 1.2s ease-in-out infinite;
+}
+
+.portal:has(#password:valid) .bulb-string--2 .bulb--c {
+  animation: gentleTwinkle 3.4s 2s ease-in-out infinite;
+}
+
+.portal:has(#password:valid) .cabin-window {
+  fill: var(--gold-bright);
+  filter: drop-shadow(0 0 6px rgba(224, 165, 38, 0.8));
+}
+
+.portal:has(#password:valid) .cabin-aura {
+  opacity: 0.9;
+}
+
+/* 3. Both Valid -> Full Warm Hero Paper-Tree Halo */
+.portal:has(#phone:valid):has(#password:valid) .hero-halo {
+  opacity: 1;
+}
+
+@keyframes gentleTwinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.78; }
+}
+
+/* ==========================================================================
+   Pure CSS :target Offline Modals (Forgot Password & Submit Preview)
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background-color: rgba(11, 29, 58, 0.56);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.modal-overlay:target {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 24rem;
+  padding: var(--space-6);
+  border: 1.5px solid rgba(224, 165, 38, 0.45);
+  border-radius: var(--radius-lg);
+  background-color: var(--frost-surface);
+  color: var(--midnight);
+  box-shadow: 0 24px 48px rgba(11, 29, 58, 0.25);
+  transform: translateY(8px) scale(0.97);
+  transition: transform 260ms var(--ease-craft);
+}
+
+.modal-overlay:target .modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.modal-card--wish {
+  max-width: 26.5rem;
+  border-color: rgba(224, 165, 38, 0.62);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(247, 217, 130, 0.2) 0%, transparent 46%),
+    var(--frost-surface);
+}
+
+.wish-badge {
+  display: inline-flex;
+  margin-bottom: var(--space-3);
+}
+
+.modal-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--berry);
+}
+
+.modal-title {
+  margin-top: var(--space-2);
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.modal-copy {
+  margin-top: var(--space-3);
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: var(--midnight-muted);
+}
+
+.wish-signoff {
+  margin-top: var(--space-4);
+  font-size: 0.84375rem;
+  font-weight: 700;
+  color: var(--berry);
+}
+
+.modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--space-5);
+  padding: 0.6875rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--midnight);
+  color: var(--frost);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.modal-close--wish {
+  margin-top: var(--space-4);
+  background: linear-gradient(135deg, var(--berry) 0%, #7C133B 100%);
+}
+
+.modal-close:hover {
+  background-color: var(--berry);
+}
+
+.modal-close--wish:hover {
+  background: var(--midnight);
+}
+
+/* ==========================================================================
+   Intermediate & Mobile Responsive Design (375px Vertical Composition)
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .portal {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 36%, var(--frost-surface) 36%);
+  }
+
+  .garland-wrap {
+    top: 2.35rem;
+  }
+
+  .garland-svg {
+    width: 540px;
+    max-width: none;
+    height: auto;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Edge-to-Edge Connected Header Panel */
+  .festive-panel {
+    padding: 1.1rem 0 0;
+    align-items: center;
+    width: 100%;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 72%, var(--frost) 100%);
+  }
+
+  .festive-header {
+    padding: 0 var(--space-4);
+    text-align: center;
+    z-index: 9;
+  }
+
+  .wordmark {
+    font-size: 1rem;
+  }
+
+  .wordmark__hat {
+    top: -0.74rem;
+    left: -0.42rem;
+    width: 1.55rem;
+    height: 1.24rem;
+  }
+
+  .wordmark__snow {
+    top: -0.19rem;
+    right: -0.12rem;
+    width: 1.55rem;
+    height: 0.68rem;
+  }
+
+  .wordmark__stars {
+    top: -0.54rem;
+    right: -1.24rem;
+    width: 1.28rem;
+    height: 1.1rem;
+  }
+
+  .diorama-wrap {
+    justify-content: center;
+    width: 100%;
+    margin-top: 1.35rem;
+  }
+
+  /* Full Edge-to-Edge Diorama Connected to Both Sides */
+  .paper-svg {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+  }
+
+  .sleigh-track {
+    --sleigh-w: 10.5rem;
+    --sleigh-top: 17vh;
+    --coaster-y: 0.55vh;
+    --sleigh-dur: 14s;
+    --gift-fall: 18vh;
+  }
+
+  .sleigh-gift {
+    width: 1.12rem;
+    margin-left: -0.56rem;
+    margin-top: -0.56rem;
+  }
+
+  .sleigh-gift--1 { animation-delay: 1.96s; }
+  .sleigh-gift--2 { animation-delay: 2.8s; }
+  .sleigh-gift--3 { animation-delay: 3.64s; }
+  .sleigh-gift--4 { animation-delay: 4.76s; }
+  .sleigh-gift--5 { animation-delay: 6.44s; }
+  .sleigh-gift--6 { animation-delay: 7.84s; }
+  .sleigh-gift--7 { animation-delay: 8.96s; }
+  .sleigh-gift--8 { animation-delay: 10.08s; }
+  .sleigh-gift--9 { animation-delay: 11.48s; }
+
+  /* Overlapping Standard Rounded Login Sheet Container */
+  .login-panel {
+    align-items: stretch;
+    padding: 0;
+    margin-top: -1.35rem;
+    background: transparent;
+  }
+
+  .login-card-wrap {
+    max-width: 100%;
+  }
+
+  .santa-peek,
+  .santa-mittens {
+    left: auto;
+    right: 1.25rem;
+    width: 5.5rem;
+    transform: none;
+  }
+
+  .santa-peek {
+    bottom: calc(100% - 0.72rem);
+  }
+
+  .santa-mittens {
+    top: -0.48rem;
+  }
+
+  .login-card {
+    max-width: 100%;
+    margin-inline: 0;
+    padding: 1.35rem 1.25rem 1.5rem;
+    border: 0;
+    border-top: 1px solid rgba(11, 29, 58, 0.06);
+    border-radius: 1.5rem 1.5rem 0 0;
+    background-color: var(--frost-surface);
+    box-shadow: 0 -10px 28px rgba(11, 29, 58, 0.08);
+  }
+
+  .login-intro {
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+    margin-bottom: 0.875rem;
+    text-align: center;
+  }
+
+  .login-title {
+    font-size: 1.375rem;
+  }
+
+  .login-title br {
+    display: none;
+  }
+
+  .login-subtitle {
+    margin-top: 0.3rem;
+    font-size: 0.8125rem;
+  }
+
+  .login-form {
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+    margin-top: 0.625rem;
+  }
+
+  .field + .field {
+    margin-top: 0.375rem;
+  }
+
+  .field__label {
+    margin-bottom: 0.35rem;
+    font-size: 0.78125rem;
+  }
+
+  .input-shell {
+    height: 44px;
+    padding-inline: 0.9375rem;
+  }
+
+  .phone-prefix,
+  .field__input {
+    font-size: 0.875rem;
+  }
+
+  .prefix-divider {
+    height: 1rem;
+    margin-inline: 0.625rem;
+  }
+
+  .pw-eye-btn {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+
+  .eye-icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .field-error {
+    min-height: 1.125rem;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+  }
+
+  .form-meta {
+    margin-top: 0.125rem;
+  }
+
+  .forgot-link {
+    font-size: 0.78125rem;
+  }
+
+  .login-btn-wrap {
+    margin-top: 0.875rem;
+  }
+
+  .login-btn {
+    height: 44px;
+    font-size: 0.90625rem;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 1023px) {
+  .login-card {
+    padding: 1.75rem 2rem 2rem;
+  }
+
+  .santa-peek,
+  .santa-mittens {
+    left: 50%;
+    right: auto;
+    width: 6.75rem;
+    transform: translateX(-50%);
+  }
+
+  .santa-peek {
+    bottom: calc(100% - 0.88rem);
+  }
+
+  .santa-mittens {
+    top: -0.58rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .login-card {
+    padding: 1.2rem 1.125rem 1.35rem;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .bulb,
+  .sleigh-runner,
+  .sleigh-gift,
+  .santa-head,
+  .santa-eye,
+  .santa-mouth--smile,
+  .santa-mouth--grin,
+  .santa-cheek,
+  .wordmark__sparkle,
+  .wordmark__sparkle-dot {
+    animation: none !important;
+  }
+
+  .sleigh-gift {
+    opacity: 0;
+  }
+
+  .santa-mouth--smile {
+    opacity: 0;
+  }
+
+  .santa-mouth--grin {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .santa-cheek {
+    opacity: 0.42;
+  }
+
+  .sleigh-runner {
+    transform: translate3d(32vw, 0, 0);
+  }
+
+  .snowflake {
+    opacity: 0.45;
+    transform: translate3d(0, 24vh, 0);
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
